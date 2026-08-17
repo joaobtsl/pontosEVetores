@@ -1,3 +1,7 @@
+package circulo;
+
+import ponto.Ponto;
+
 import java.awt.*;
 
 /**
@@ -10,8 +14,8 @@ public class FiguraCirculos {
     /**
      * desenharCirculos - desenha circulos entre dois pontos
      * @param g Graphics - contem funcoes graficas de biblioteca
-     * @param p1 Ponto p1
-     * @param p2 Ponto p2
+     * @param p1 ponto.Ponto p1
+     * @param p2 ponto.Ponto p2
      * @param nome String nome do ponto
      * @param diametro int diametro do ponto
      */

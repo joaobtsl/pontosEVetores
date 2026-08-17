@@ -1,15 +1,21 @@
+package triangulo;
+
+import ponto.Ponto;
+import ponto.PontoGr;
+import reta.RetaGr;
+
 import java.awt.Color;
 import java.awt.Graphics;
 
 public class TrianguloGr extends Triangulo {
-    Color corReta = Color.BLACK; // cor do Reta
-    String nomeReta = ""; // nome do Reta
-    Color corNomeReta  = Color.BLACK; // cor do nome (string) do Reta  
-    int diametro = 1; // diametro do Reta, default = 1
+    Color corReta = Color.BLACK; // cor do reta.Reta
+    String nomeReta = ""; // nome do reta.Reta
+    Color corNomeReta  = Color.BLACK; // cor do nome (string) do reta.Reta
+    int diametro = 1; // diametro do reta.Reta, default = 1
  
     // Construtores
     /**
-     * RetaGr Constructor
+     * reta.RetaGr Constructor
      *
      * @param Ponto p1
      * @param Ponto p2
@@ -22,11 +28,11 @@ public class TrianguloGr extends Triangulo {
     }
 
     /**
-     * RetaGr Constructor
+     * reta.RetaGr Constructor
      *
-     * @param x int coordenada x do Reta
-     * @param y int coordenada Y do Reta
-     * @param cor int cor do Reta
+     * @param x int coordenada x do reta.Reta
+     * @param y int coordenada Y do reta.Reta
+     * @param cor int cor do reta.Reta
      */
     TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color cor){
         super(p1, p2,p3);
@@ -36,13 +42,13 @@ public class TrianguloGr extends Triangulo {
     }
 
     /**
-     * Constroi um Reta do ponto p1 ao p2 e com os atributos
+     * Constroi um reta.Reta do ponto p1 ao p2 e com os atributos
      * 
      * @param Ponto p1
      * @param Ponto p2
 
-     * @param corReta corReta do Reta a ser construido
-     * @param diametro diametro do Reta
+     * @param corReta corReta do reta.Reta a ser construido
+     * @param diametro diametro do reta.Reta
      */
     public TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color corReta, int diametro){
         this(p1, p2, p3, corReta);
@@ -50,27 +56,27 @@ public class TrianguloGr extends Triangulo {
     }
 
     /**
-     * Constroi um Reta na posicao x, y e com os atributos
+     * Constroi um reta.Reta na posicao x, y e com os atributos
      * 
      * @param x coordenada x
      * @param y coordenada y
-     * @param corReta corReta do Reta a ser construido
-     * @param nomeReta nome do Reta
-     * @param diametro diametro do Reta
+     * @param corReta corReta do reta.Reta a ser construido
+     * @param nomeReta nome do reta.Reta
+     * @param diametro diametro do reta.Reta
      */
     public TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color corReta, String nomeReta, int diametro){
         this(p1, p2,p3, corReta, diametro);
         setNomeReta(nomeReta);
     }
     /**
-     * RetaGr Constructor
+     * reta.RetaGr Constructor
      *
-     * @param x int coordenada x do Reta
-     * @param y int coordenada Y do Reta
-     * @param cor int cor do Reta
-     * @param str String nome do Reta
+     * @param x int coordenada x do reta.Reta
+     * @param y int coordenada Y do reta.Reta
+     * @param cor int cor do reta.Reta
+     * @param str String nome do reta.Reta
      */
-    TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color cor, String str){
+    TrianguloGr(Ponto p1, Ponto p2, Ponto p3, Color cor, String str){
         super(p1, p2, p3);
         setCorTriangulo(cor);     
         setCorNomeReta(Color.black);     
@@ -78,12 +84,12 @@ public class TrianguloGr extends Triangulo {
     }
 
     /**
-     * RetaGr Constructor
+     * reta.RetaGr Constructor
      *
-     * @param p2d RetaGr
-     * @param cor int cor do Reta
+     * @param p2d reta.RetaGr
+     * @param cor int cor do reta.Reta
      
-    TrianguloGr(RetaGr p2d, Color cor){
+    triangulo.TrianguloGr(reta.RetaGr p2d, Color cor){
         super(p2d);     
         setCorReta(cor);     
         setCorNomeReta(Color.black);     
@@ -92,10 +98,10 @@ public class TrianguloGr extends Triangulo {
     */
    
     /**
-     * RetaGr Constructor
+     * reta.RetaGr Constructor
      *
      */
-    /*RetaGr(){
+    /*reta.RetaGr(){
         //super();     
         setCorReta(Color.black);     
         setCorNomeReta(Color.black);     
@@ -160,7 +166,7 @@ public class TrianguloGr extends Triangulo {
     }
 
     /**
-     * desenha um Reta utilizando o oval 
+     * desenha um reta.Reta utilizando o oval
      * 
      * @param g contexto grafico
      */

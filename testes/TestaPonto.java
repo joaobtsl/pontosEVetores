@@ -1,7 +1,9 @@
- 
+package testes;
+
+import ponto.Ponto;
 
 /**
- * Write a description of class TestaPonto here.
+ * Write a description of class testes.TestaPonto here.
  *
  * @author (your name)
  * @version (a version number or a date)

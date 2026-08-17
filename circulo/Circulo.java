@@ -1,18 +1,21 @@
+package circulo;
+
+import ponto.Ponto;
 
 /**
- * Circulo matematica.
+ * circulo.Circulo matematica.
  *
  * @author Julio
  * @version 12/08/2020
  */
 public class Circulo {
  
-    // Atributos da Circulo
+    // Atributos da circulo.Circulo
     private Ponto pc;
     private double raio;
 
     /**
-     * Constructor for objects of class Circulo
+     * Constructor for objects of class circulo.Circulo
      */
     public Circulo(int xc, int yc, double raio) {
         setPc(new Ponto(xc, yc));       
@@ -52,7 +55,7 @@ public class Circulo {
      */
     public String toString(){
         String s = "Pc: " + getPc().toString();
-        //s = s + "\nEq. da Circulo: y = " + calcularM() + "*x + " + calcularB();
+        //s = s + "\nEq. da circulo.Circulo: y = " + calcularM() + "*x + " + calcularB();
         return s;
     }
    

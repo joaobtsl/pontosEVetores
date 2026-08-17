@@ -1,22 +1,27 @@
+package circulo;
+
+import ponto.Ponto;
+import ponto.PontoGr;
+
 import java.awt.Color;
 import java.awt.Graphics;
 
 public class CirculoGr extends Circulo {
-    Color corCirculo = Color.BLACK; // cor do Circulo
-    String nomeCirculo = ""; // nome do Circulo
-    Color corNomeCirculo  = Color.BLACK; // cor do nome (string) do Circulo  
-    int diametro = 1; // diametro do Circulo, default = 1
+    Color corCirculo = Color.BLACK; // cor do circulo.Circulo
+    String nomeCirculo = ""; // nome do circulo.Circulo
+    Color corNomeCirculo  = Color.BLACK; // cor do nome (string) do circulo.Circulo
+    int diametro = 1; // diametro do circulo.Circulo, default = 1
  
     // Construtores
     
     /**
-     * CirculoGr Constructor
+     * circulo.CirculoGr Constructor
      *
-     * @param Ponto p1
-     * @param Ponto p2
+     * @param ponto.Ponto p1
+     * @param ponto.Ponto p2
      */
     /*
-    CirculoGr(Ponto p1, Ponto p2){
+    circulo.CirculoGr(ponto.Ponto p1, ponto.Ponto p2){
         super(p1, p2);
         setCorCirculo(Color.black);     
         setCorNomeCirculo(Color.black);     
@@ -24,14 +29,14 @@ public class CirculoGr extends Circulo {
     }*/
 
     /**
-     * CirculoGr Constructor
+     * circulo.CirculoGr Constructor
      *
-     * @param x int coordenada x do Circulo
-     * @param y int coordenada Y do Circulo
-     * @param cor int cor do Circulo
+     * @param x int coordenada x do circulo.Circulo
+     * @param y int coordenada Y do circulo.Circulo
+     * @param cor int cor do circulo.Circulo
      */
     /*
-    CirculoGr(Ponto p1, Ponto p2, Color cor){
+    circulo.CirculoGr(ponto.Ponto p1, ponto.Ponto p2, Color cor){
         super(p1, p2);
         setCorCirculo(cor);     
         setCorNomeCirculo(Color.black);     
@@ -39,43 +44,43 @@ public class CirculoGr extends Circulo {
     }*/
 
     /**
-     * Constroi um Circulo do ponto p1 ao p2 e com os atributos
+     * Constroi um circulo.Circulo do ponto p1 ao p2 e com os atributos
      * 
-     * @param Ponto p1
-     * @param Ponto p2
+     * @param ponto.Ponto p1
+     * @param ponto.Ponto p2
 
-     * @param corCirculo corCirculo do Circulo a ser construido
-     * @param diametro diametro do Circulo
+     * @param corCirculo corCirculo do circulo.Circulo a ser construido
+     * @param diametro diametro do circulo.Circulo
      */
     /*
-    public CirculoGr(Ponto p1, Ponto p2, Color corCirculo, int diametro){
+    public circulo.CirculoGr(ponto.Ponto p1, ponto.Ponto p2, Color corCirculo, int diametro){
         this(p1, p2, corCirculo);
         setDiametro(diametro);
     }*/
 
     /**
-     * Constroi um Circulo na posicao x, y e com os atributos
+     * Constroi um circulo.Circulo na posicao x, y e com os atributos
      * 
      * @param x coordenada x
      * @param y coordenada y
-     * @param corCirculo corCirculo do Circulo a ser construido
-     * @param nomeCirculo nome do Circulo
-     * @param diametro diametro do Circulo
+     * @param corCirculo corCirculo do circulo.Circulo a ser construido
+     * @param nomeCirculo nome do circulo.Circulo
+     * @param diametro diametro do circulo.Circulo
      */
     /*
-    public CirculoGr(int xc, int yc, double raio, Color cor ,String  nome,int espessura){
+    public circulo.CirculoGr(int xc, int yc, double raio, Color cor ,String  nome,int espessura){
         this((double)xc,yc,raio);
         setNomeCirculo(nomeCirculo);
     }*/
     /**
-     * CirculoGr Constructor
+     * circulo.CirculoGr Constructor
      *
-     * @param x int coordenada x do Circulo
-     * @param y int coordenada Y do Circulo
-     * @param cor int cor do Circulo
-     * @param str String nome do Circulo
+     * @param x int coordenada x do circulo.Circulo
+     * @param y int coordenada Y do circulo.Circulo
+     * @param cor int cor do circulo.Circulo
+     * @param str String nome do circulo.Circulo
      */
-    CirculoGr(Ponto pc,double raio,Color cor,String nome,int espessura){
+    CirculoGr(Ponto pc, double raio, Color cor, String nome, int espessura){
         super(pc, raio);
         setCorCirculo(cor);     
         setCorNomeCirculo(Color.black);     
@@ -83,10 +88,10 @@ public class CirculoGr extends Circulo {
     }
 
     /**
-     * CirculoGr Constructor
+     * circulo.CirculoGr Constructor
      *
-     * @param p2d CirculoGr
-     * @param cor int cor do Circulo
+     * @param p2d circulo.CirculoGr
+     * @param cor int cor do circulo.Circulo
      */
     CirculoGr(CirculoGr p2d, Color cor){
         super(p2d);     
@@ -96,10 +101,10 @@ public class CirculoGr extends Circulo {
     }
 
     /**
-     * CirculoGr Constructor
+     * circulo.CirculoGr Constructor
      *
      */
-    /*CirculoGr(){
+    /*circulo.CirculoGr(){
         //super();     
         setCorCirculo(Color.black);     
         setCorNomeCirculo(Color.black);     
@@ -164,7 +169,7 @@ public class CirculoGr extends Circulo {
     }
 
     /**
-     * desenha um Circulo utilizando o oval 
+     * desenha um circulo.Circulo utilizando o oval
      * 
      * @param g contexto grafico
      */

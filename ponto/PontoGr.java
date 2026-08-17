@@ -1,3 +1,5 @@
+package ponto;
+
 import java.awt.Color;
 import java.awt.Graphics;
 
@@ -9,12 +11,12 @@ public class PontoGr extends Ponto {
  
     // Construtores
     /**
-     * PontoGr Constructor
+     * ponto.PontoGr Constructor
      *
      * @param x int coordenada x do ponto
      * @param y int coordenada Y do ponto
      */
-    PontoGr(int x, int y){
+    public PontoGr(int x, int y){
         super((double)x, (double)y);
         setCorPto(Color.black);     
         setCorNomePto(Color.black);     
@@ -22,7 +24,7 @@ public class PontoGr extends Ponto {
     }
 
     /**
-     * PontoGr Constructor
+     * ponto.PontoGr Constructor
      *
      * @param x int coordenada x do ponto
      * @param y int coordenada Y do ponto
@@ -62,7 +64,7 @@ public class PontoGr extends Ponto {
         setNomePto(nomePonto);
     }
     /**
-     * PontoGr Constructor
+     * ponto.PontoGr Constructor
      *
      * @param x int coordenada x do ponto
      * @param y int coordenada Y do ponto
@@ -77,9 +79,9 @@ public class PontoGr extends Ponto {
     }
 
     /**
-     * PontoGr Constructor
+     * ponto.PontoGr Constructor
      *
-     * @param p2d PontoGr
+     * @param p2d ponto.PontoGr
      * @param cor int cor do ponto
      */
     PontoGr(PontoGr p2d, Color cor){
@@ -90,7 +92,7 @@ public class PontoGr extends Ponto {
     }
 
     /**
-     * PontoGr Constructor
+     * ponto.PontoGr Constructor
      *
      */
     PontoGr(){

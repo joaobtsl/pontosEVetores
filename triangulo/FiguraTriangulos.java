@@ -1,3 +1,8 @@
+package triangulo;
+
+import ponto.Ponto;
+import ponto.PontoGr;
+
 import java.awt.*;
 
 /**
@@ -10,12 +15,12 @@ public class FiguraTriangulos {
     /**
      * desenharRetas - desenha retas entre dois pontos
      * @param g Graphics - contem funcoes graficas de biblioteca
-     * @param p1 Ponto p1
-     * @param p2 Ponto p2
+     * @param p1 ponto.Ponto p1
+     * @param p2 ponto.Ponto p2
      * @param nome String nome do ponto
      * @param diametro int diametro do ponto
      */
-    public static void desenharTriangulo(Graphics g, Ponto p1, Ponto p2,Ponto p3, String nome, int diametro){            
+    public static void desenharTriangulo(Graphics g, Ponto p1, Ponto p2, Ponto p3, String nome, int diametro){
             Color cor = new Color((int) (Math.random() * 256),  
                     (int) (Math.random() * 256),  
                     (int) (Math.random() * 256));

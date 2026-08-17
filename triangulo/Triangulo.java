@@ -1,6 +1,10 @@
+package triangulo;
+
+import ponto.Ponto;
+import ponto.PontoGr;
 
 /**
- * Triangulo matematica.
+ * triangulo.Triangulo matematica.
  *
  * @author Julio
  * @version 12/08/2020
@@ -11,7 +15,7 @@ public class Triangulo {
     private Ponto p1, p2, p3;
 
     /**
-     * Constructor for objects of class Reta
+     * Constructor for objects of class reta.Reta
      */
     public Triangulo(int x1, int y1, int x2, int y2) {
         setP1(new Ponto(x1, y1));

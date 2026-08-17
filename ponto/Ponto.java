@@ -1,3 +1,5 @@
+package ponto;
+
 /**
  * Representacao de ponto matematico
  * 
@@ -74,6 +76,6 @@ public class Ponto {
     
     @Override
     public String toString() {
-        return "Ponto [" + getX() + ", " + getY() +  "]";
+        return "ponto.Ponto [" + getX() + ", " + getY() +  "]";
     }
 }

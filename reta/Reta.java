@@ -1,3 +1,7 @@
+package reta;
+
+import ponto.Ponto;
+import ponto.PontoGr;
 
 /**
  * REta matematica.
@@ -11,7 +15,7 @@ public class Reta {
     private Ponto p1, p2;
 
     /**
-     * Constructor for objects of class Reta
+     * Constructor for objects of class reta.Reta
      */
     public Reta(int x1, int y1, int x2, int y2) {
         setP1(new Ponto(x1, y1));

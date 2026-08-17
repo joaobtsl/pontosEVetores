@@ -1,10 +1,14 @@
-import java.awt.Color;
+import circulo.FiguraCirculos;
+import ponto.FiguraPontos;
+import ponto.Ponto;
+import reta.FiguraRetas;
+import triangulo.FiguraTriangulos;
+
+
 import java.awt.Graphics;
-import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
-import java.awt.image.BufferedImage;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 
@@ -60,7 +64,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
         if (! primeiraVez) {
             if(tipo == TiposPrimitivos.PONTO){
             FiguraPontos.desenharPonto(g, xMouse, yMouse, "p"+nPto, 5);
-            //FiguraPontos.desenharPontosAleatorios(g, 1000, 10);
+            //ponto.FiguraPontos.desenharPontosAleatorios(g, 1000, 10);
             }
             else if(tipo == TiposPrimitivos.RETA){
                 p2 = new Ponto(xMouse, yMouse);
