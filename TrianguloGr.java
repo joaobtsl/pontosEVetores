@@ -1,0 +1,207 @@
+import java.awt.Color;
+import java.awt.Graphics;
+
+public class TrianguloGr extends Triangulo {
+    Color corReta = Color.BLACK; // cor do Reta
+    String nomeReta = ""; // nome do Reta
+    Color corNomeReta  = Color.BLACK; // cor do nome (string) do Reta  
+    int diametro = 1; // diametro do Reta, default = 1
+ 
+    // Construtores
+    /**
+     * RetaGr Constructor
+     *
+     * @param Ponto p1
+     * @param Ponto p2
+     */
+    TrianguloGr(Ponto p1, Ponto p2, Ponto p3){
+        super(p1, p2, p3);
+        setCorTriangulo(Color.black);     
+        setCorNomeReta(Color.black);     
+        setNomeReta("");     
+    }
+
+    /**
+     * RetaGr Constructor
+     *
+     * @param x int coordenada x do Reta
+     * @param y int coordenada Y do Reta
+     * @param cor int cor do Reta
+     */
+    TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color cor){
+        super(p1, p2,p3);
+        setCorTriangulo(cor);     
+        setCorNomeReta(Color.black);     
+        setNomeReta("");     
+    }
+
+    /**
+     * Constroi um Reta do ponto p1 ao p2 e com os atributos
+     * 
+     * @param Ponto p1
+     * @param Ponto p2
+
+     * @param corReta corReta do Reta a ser construido
+     * @param diametro diametro do Reta
+     */
+    public TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color corReta, int diametro){
+        this(p1, p2, p3, corReta);
+        setDiametro(diametro);
+    }
+
+    /**
+     * Constroi um Reta na posicao x, y e com os atributos
+     * 
+     * @param x coordenada x
+     * @param y coordenada y
+     * @param corReta corReta do Reta a ser construido
+     * @param nomeReta nome do Reta
+     * @param diametro diametro do Reta
+     */
+    public TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color corReta, String nomeReta, int diametro){
+        this(p1, p2,p3, corReta, diametro);
+        setNomeReta(nomeReta);
+    }
+    /**
+     * RetaGr Constructor
+     *
+     * @param x int coordenada x do Reta
+     * @param y int coordenada Y do Reta
+     * @param cor int cor do Reta
+     * @param str String nome do Reta
+     */
+    TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color cor, String str){
+        super(p1, p2, p3);
+        setCorTriangulo(cor);     
+        setCorNomeReta(Color.black);     
+        setNomeReta(str);     
+    }
+
+    /**
+     * RetaGr Constructor
+     *
+     * @param p2d RetaGr
+     * @param cor int cor do Reta
+     
+    TrianguloGr(RetaGr p2d, Color cor){
+        super(p2d);     
+        setCorReta(cor);     
+        setCorNomeReta(Color.black);     
+        setNomeReta("");     
+    }
+    */
+   
+    /**
+     * RetaGr Constructor
+     *
+     */
+    /*RetaGr(){
+        //super();     
+        setCorReta(Color.black);     
+        setCorNomeReta(Color.black);     
+        setNomeReta("");     
+    }*/
+
+
+    /**
+     * @return the corReta
+     */
+    public Color getCorTriangulo() {
+        return corReta;
+    }
+
+    /**
+     * @param corReta the corReta to set
+     */
+    public void setCorTriangulo(Color corReta) {
+        this.corReta = corReta;
+    }
+
+    /**
+     * @return the nomeReta
+     */
+    public String getNomeTriangulo() {
+        return nomeReta;
+    }
+
+    /**
+     * @param nomeReta the nomeReta to set
+     */
+    public void setNomeReta(String nomeReta) {
+        this.nomeReta = nomeReta;
+    }
+
+    /**
+     * @return the corNomeReta
+     */
+    public Color getCorNomeReta() {
+        return corNomeReta;
+    }
+
+    /**
+     * @param corNomeReta the corNomeReta to set
+     */
+    public void setCorNomeReta(Color corNomeReta) {
+        this.corNomeReta = corNomeReta;
+    }
+
+    /**
+     * @return the diametro
+     */
+    public int getDiametro() {
+        return diametro;
+    }
+
+    /**
+     * @param diametro the diametro to set
+     */
+    public void setDiametro(int diametro) {
+        this.diametro = diametro;
+    }
+
+    /**
+     * desenha um Reta utilizando o oval 
+     * 
+     * @param g contexto grafico
+     */
+    public void desenharTriangulo(Graphics g){
+        double m = calcularM();
+        double b = calcularB();
+        
+        double x1,x2,x3; // x1 vai ser o maior
+        double y1,y2,y3; // y1 vai ser o maior
+        
+        x1 = getP1().getX();
+        x2 = getP2().getX();
+        x3 = getP3().getX();
+        y1 = getP1().getY();
+        y2 = getP2().getY();
+        y3 = getP3().getY();
+        
+        //garantir que sao tres pontos diferentes
+        boolean P1difP2;
+        boolean P1difP3;
+        boolean P2difP3;
+        if( x1 != x2 || y1 != y2){
+            P1difP2 = true;
+        }else P1difP2 = false;
+        
+        if( x1 != x3 || y1 != y3){
+            P1difP3 = true;
+        }else P1difP3 = false;
+        
+        if( x2 != x3 || y2 != y3){
+            P2difP3 = true;
+        }else P2difP3 = false;
+        
+        if(P1difP2 && P1difP3 && P2difP3){
+            RetaGr r;
+            r = new RetaGr(getP1(),getP2(), corReta, diametro);
+            r.desenharReta(g);
+            r = new RetaGr(getP1(),getP3(), corReta, diametro);
+            r.desenharReta(g);
+            r = new RetaGr(getP3(),getP2(), corReta, diametro);
+            r.desenharReta(g);
+        }
+    }
+}
