@@ -178,12 +178,37 @@ public class CirculoGr extends Circulo {
         double x;
         double y;
         PontoGr ponto;
-        for(theta = 0; theta <=360;theta = theta += 0.0425){
+        for(theta = 0; theta <=45;theta = theta += 0.001){
             x = getPc().getX() + getRaio() * Math.cos(theta);
             y = getPc().getY() + getRaio() * Math.sin(theta);
-            ponto = new PontoGr((int)x,(int)y); 
+            ponto = new PontoGr((int)x,(int)y);             
             ponto.desenharPonto(g);     
         }
         
+    }
+    public void desenharSimetria(int x, int y, Graphics g){
+        int h; int dtx;
+        int k; int dty;    
+                
+        h = (int)getPc().getX();
+        k = (int)getPc().getY();
+        
+        dtx = x - h;
+        dty = y - k;
+        
+        desenharPonto(h + dtx, k + dty, g);
+        desenharPonto(h + dty, k + dtx, g);
+        desenharPonto(h - dty, k + dtx, g);
+        desenharPonto(h - dtx, k + dty, g);
+        desenharPonto(h - dtx, k - dty, g);
+        desenharPonto(h - dty, k - dtx, g);
+        desenharPonto(h + dty, k - dtx, g);
+        desenharPonto(h + dtx, k - dty, g);             
+        
+    }
+    
+    public void desenharPonto(int x, int y, Graphics g){ 
+        PontoGr ponto = new PontoGr((int)x,(int)y);             
+        ponto.desenharPonto(g);        
     }
 }
