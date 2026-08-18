@@ -25,7 +25,12 @@ public class Armazenador
         arm.add(f);
     }
     
-    public void mostrar(){
-        System.out.println(arm);
+    @Override
+    public String toString(){
+        String a = new String();
+        for(int i = 0; i < arm.size(); i++){
+            a += arm.get(i) + "\n";
+        }
+        return a;
     }
 }

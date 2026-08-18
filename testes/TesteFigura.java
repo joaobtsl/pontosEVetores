@@ -1,4 +1,4 @@
-
+package testes;
 import ponto.Ponto;
 
 /**
@@ -13,8 +13,8 @@ public class TesteFigura{
         Ponto p2 = new Ponto(1, 1);
         
         
-        Figura f = new Figura(3, TiposPrimitivos.PONTO, p2,p2,p2);
-        System.out.println(f);
+        //Figura f = new Figura(3, TiposPrimitivos.PONTO, p2,p2,p2);
+        //System.out.println(f);
         //System.out.println("distancia entre p2 e p3 = " + p2.calcularDistancia(p3));
     }
 }

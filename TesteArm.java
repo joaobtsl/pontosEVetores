@@ -21,7 +21,7 @@ public class TesteArm{
         Armazenador arm = new Armazenador();
         arm.add(f1);
         arm.add(f2);
-        arm.mostrar();
+        System.out.println(arm);
         //System.out.println("distancia entre p2 e p3 = " + p2.calcularDistancia(p3));
     }
 }

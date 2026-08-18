@@ -18,7 +18,7 @@ public class Figura
     public Figura(int qtdPontos, TiposPrimitivos tipo, Ponto P1)
     {
         // inicializa variáveis de instância
-        this.qtdPontos = qtdPontos;
+        this.qtdPontos = 1;
         this.tipo = tipo;
         
         //guardar pontos
@@ -58,7 +58,7 @@ public class Figura
     public String toString() {
         if(qtdPontos == 1){
                     return "Quantidade de pontos: " + qtdPontos + "\n" + "P1: " + pontos[1];
-        }else if(qtdPontos ==2){
+        }else if(qtdPontos == 2){
                     return "Quantidade de pontos: " + qtdPontos + "\n" + "P1: " + pontos[1]+ "\n" +  "P2: " + pontos[2];
         }else{
                     return "Quantidade de pontos: " + qtdPontos + "\n" + "P1: " + pontos[1] + "\n" +  "P2: " + pontos[2] + "\n" +  "P3: " + pontos[3];
