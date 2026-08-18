@@ -48,6 +48,9 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
 
     }
     public void setTipo(TiposPrimitivos tipo){
+        primeiraVez = true;
+        segundaVez = false;
+        terceiraVez = false;
         this.tipo = tipo;
     }
 
