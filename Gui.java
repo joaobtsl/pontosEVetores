@@ -15,8 +15,9 @@ class Gui extends JFrame {
     private JLabel msg = new JLabel("Msg: ");
     private JButton jbPonto = new JButton("Ponto");
     private JButton jbReta = new JButton("Reta");
-    private JButton jbCirculo = new JButton("Circulo");
-    private JButton jbTriangulo = new JButton("Triangulo");
+    private JButton jbCirculo = new JButton("Círculo");
+    private JButton jbTriangulo = new JButton("Triângulo");
+    private JButton jbRetangulo = new JButton("Retângulo");
 
     // barra de menu
     private JToolBar barraComandos = new JToolBar();
@@ -44,6 +45,7 @@ class Gui extends JFrame {
         barraComandos.add(jbReta);
         barraComandos.add(jbCirculo);
         barraComandos.add(jbTriangulo);
+        barraComandos.add(jbRetangulo);
         add(barraComandos, BorderLayout.NORTH);                
         add(areaDesenho, BorderLayout.CENTER);                
         add(msg, BorderLayout.SOUTH);
@@ -53,6 +55,7 @@ class Gui extends JFrame {
         jbReta.addActionListener(eventos);
         jbCirculo.addActionListener(eventos);
         jbTriangulo.addActionListener(eventos);
+        jbRetangulo.addActionListener(eventos);
     }
 
     /**
@@ -80,6 +83,9 @@ class Gui extends JFrame {
             if (event.getSource() == jbTriangulo){
                 tipo = TiposPrimitivos.TRIANGULO;                
             }
+            if (event.getSource() == jbRetangulo){
+                tipo = TiposPrimitivos.RETANGULO;
+            }
 
             if (tipo == TiposPrimitivos.PONTO) {
                 // Enviando a Forma a ser desenhada e a cor da linha
@@ -94,6 +100,10 @@ class Gui extends JFrame {
                 areaDesenho.setTipo( tipo );
             }
             if (tipo == TiposPrimitivos.TRIANGULO) {
+                // Enviando a Forma a ser desenhada e a cor da linha
+                areaDesenho.setTipo( tipo );
+            }
+            if (tipo == TiposPrimitivos.RETANGULO) {
                 // Enviando a Forma a ser desenhada e a cor da linha
                 areaDesenho.setTipo( tipo );
             }

@@ -3,6 +3,7 @@ import ponto.FiguraPontos;
 import ponto.Ponto;
 import reta.FiguraRetas;
 import triangulo.FiguraTriangulos;
+import retangulo.FiguraRetangulos;
 
 
 import java.awt.Graphics;
@@ -78,6 +79,10 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                 p3 = new Ponto(xMouse, yMouse);
                 FiguraTriangulos.desenharTriangulo(g, p1, p2,p3, "p"+nPto, 5);
             }
+            else if(tipo == TiposPrimitivos.RETANGULO){
+                p2 = new Ponto(xMouse, yMouse);
+                FiguraRetangulos.desenharRetangulo(g, p1, p2, "p"+nPto, 5);
+            }
         }
     }
 
@@ -139,6 +144,17 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                 primeiraVez = true;
                 nPto++;
             }
+        }
+        else if(tipo == TiposPrimitivos.RETANGULO){
+            xMouse = e.getX();
+            yMouse = e.getY();
+            Graphics g = getGraphics();
+            paint(g);
+            if(primeiraVez){
+               primeiraVez = false;
+               p1 = new Ponto(xMouse, yMouse);
+            }
+            else primeiraVez = true;
         }
 
     }     
