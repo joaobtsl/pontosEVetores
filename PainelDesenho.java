@@ -36,6 +36,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     Ponto p3;
     int raio;
     int nPto = 0;
+    Armazenador armazenador;
 
     /**
      * COnstrutor para objetos da classe PainelDesenho
@@ -49,6 +50,9 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
 
     }
     public void setTipo(TiposPrimitivos tipo){
+        primeiraVez = true;
+        segundaVez = false;
+        terceiraVez = false;
         this.tipo = tipo;
     }
 
@@ -101,6 +105,9 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             paint(g); // Aciona paintComponent
             nPto++; 
             primeiraVez = true;
+            
+            // guarda o ponto na ED
+            armazenador.add(new Figura(1, TiposPrimitivos.PONTO, new Ponto(xMouse, yMouse)));
         }
         else if(tipo == TiposPrimitivos.RETA){
             xMouse = e.getX();
@@ -122,7 +129,11 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                primeiraVez = false;
                p1 = new Ponto(xMouse, yMouse);
             }
-            else primeiraVez = true;
+            else{
+                primeiraVez = true;
+                // guarda na ED
+                armazenador.add(new Figura(2, TiposPrimitivos.CIRCULO, p1, p2));
+            }
         }
         else if(tipo == TiposPrimitivos.TRIANGULO){
             xMouse = e.getX();
@@ -143,6 +154,8 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                 terceiraVez = false;
                 primeiraVez = true;
                 nPto++;
+                // guarda na ED
+                armazenador.add(new Figura(3, TiposPrimitivos.TRIANGULO, p1, p2, p3));
             }
         }
         else if(tipo == TiposPrimitivos.RETANGULO){
@@ -183,5 +196,17 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     public void mouseMoved(MouseEvent e) {
         this.msg.setText("("+e.getX() + ", " + e.getY() + ")");
         //System.out.println("("+e.getX() + ", " + e.getY() + ")");
+    }
+    
+    /**
+     * Limpa a tela sem esvaziar a ED.
+     */
+    public void limparTela(){
+        Graphics g = getGraphics();
+        if (g == null) {
+            return;
+        }
+        g.setColor(getBackground());
+        g.fillRect(0, 0, getWidth(), getHeight());
     }
 }
