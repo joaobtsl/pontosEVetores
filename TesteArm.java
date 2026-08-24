@@ -22,6 +22,10 @@ public class TesteArm{
         arm.add(f1);
         arm.add(f2);
         System.out.println(arm);
-        //System.out.println("distancia entre p2 e p3 = " + p2.calcularDistancia(p3));
+        
+        System.out.println("Removendo f1");
+        arm.remover(1);
+        System.out.println(arm);
+
     }
 }

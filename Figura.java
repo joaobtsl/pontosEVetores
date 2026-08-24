@@ -64,4 +64,39 @@ public class Figura
                     return "Quantidade de pontos: " + qtdPontos + "\n" + "P1: " + pontos[1] + "\n" +  "P2: " + pontos[2] + "\n" +  "P3: " + pontos[3];
         }
     }
+    
+    /**
+     * @return o tipo do primitivo armazenado nesta figura
+     */
+    public TiposPrimitivos getTipo() {
+        return tipo;
+    }
+
+    /**
+     * @return quantos pontos essa figura realmente usa (1, 2 ou 3)
+     */
+    public int getQtdPontos() {
+        return qtdPontos;
+    }
+
+    /**
+     * @return o primeiro ponto da figura (sempre existe)
+     */
+    public Ponto getP1() {
+        return pontos[1];
+    }
+
+    /**
+     * @return o segundo ponto da figura (null se a figura só tiver 1 ponto)
+     */
+    public Ponto getP2() {
+        return pontos[2];
+    }
+
+    /**
+     * @return o terceiro ponto da figura (null se a figura tiver menos de 3 pontos)
+     */
+    public Ponto getP3() {
+        return pontos[3];
+    }
 }
