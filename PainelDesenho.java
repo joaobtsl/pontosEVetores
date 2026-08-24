@@ -36,7 +36,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     Ponto p3;
     int raio;
     int nPto = 0;
-    Armazenador armazenador;
+    Armazenador armazenador = new Armazenador();
 
     /**
      * COnstrutor para objetos da classe PainelDesenho
@@ -118,7 +118,10 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                primeiraVez = false;
                p1 = new Ponto(xMouse, yMouse);
             }
-            else primeiraVez = true;
+            else{
+                primeiraVez = true;
+                armazenador.add(new Figura(2, TiposPrimitivos.RETA, p1, p2));
+            }
         }
         else if(tipo == TiposPrimitivos.CIRCULO){
             xMouse = e.getX();
@@ -167,7 +170,11 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                primeiraVez = false;
                p1 = new Ponto(xMouse, yMouse);
             }
-            else primeiraVez = true;
+            else{
+                primeiraVez = true;
+                armazenador.add(new Figura(2, TiposPrimitivos.RETANGULO, p1, p2));
+            }
+            
         }
 
     }     

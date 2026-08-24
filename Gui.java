@@ -21,7 +21,10 @@ class Gui extends JFrame {
 
     // barra de menu
     private JToolBar barraComandos = new JToolBar();
-
+    
+    // ED - guarda todas as figuras desenhadas
+    private Armazenador armazenador;
+    
     // Painel de desenho
     private PainelDesenho areaDesenho = new PainelDesenho(msg, tipo);
 
