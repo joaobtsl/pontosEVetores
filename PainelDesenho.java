@@ -41,9 +41,10 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     /**
      * COnstrutor para objetos da classe PainelDesenho
      */
-    public PainelDesenho(JLabel msg, TiposPrimitivos tipo) {
+    public PainelDesenho(JLabel msg, TiposPrimitivos tipo, Armazenador armazenador) {
         this.tipo = tipo;
         this.msg = msg;
+        this.armazenador = armazenador;
         //       this.setBackground(Color.black);
         this.addMouseListener(this); 
         this.addMouseMotionListener(this);
@@ -203,6 +204,26 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     public void mouseMoved(MouseEvent e) {
         this.msg.setText("("+e.getX() + ", " + e.getY() + ")");
         //System.out.println("("+e.getX() + ", " + e.getY() + ")");
+    }
+    
+    public void desenharFigura(Figura figura){
+        Graphics g = getGraphics();
+        if(figura.getTipo() == TiposPrimitivos.PONTO){
+        FiguraPontos.desenharPonto(g, (int)figura.getP1().getX(),(int)figura.getP1().getY(), "p"+nPto, 5);
+        //ponto.FiguraPontos.desenharPontosAleatorios(g, 1000, 10);
+        }
+        else if(figura.getTipo() == TiposPrimitivos.RETA){            
+            FiguraRetas.desenharReta(g, figura.getP1(), figura.getP2(), "p"+nPto, 5);
+        }
+        else if(figura.getTipo() == TiposPrimitivos.CIRCULO){            
+            FiguraCirculos.desenharCirculo(g,figura.getP1(),figura.getP2(),"",5);
+        }
+        else if(figura.getTipo() == TiposPrimitivos.TRIANGULO){            
+            FiguraTriangulos.desenharTriangulo(g, figura.getP1(), figura.getP2(),figura.getP3(), "p"+nPto, 5);
+        }
+        else if(figura.getTipo() == TiposPrimitivos.RETANGULO){            
+            FiguraRetangulos.desenharRetangulo(g, figura.getP1(), figura.getP2(), "p"+nPto, 5);
+        }
     }
     
     /**
