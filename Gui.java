@@ -1,6 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.util.ArrayList;
 
 /**
  * TiposPrimitivos - constantes com os tipos de primitivos
@@ -14,20 +15,21 @@ class Gui extends JFrame {
     // mensagens
     private JLabel msg = new JLabel("Msg: ");
     private JButton jbPonto = new JButton("Ponto");
-    private JButton jbReta = new JButton("Reta");
+    private JButton jbReta = new JButton("Reta");        
     private JButton jbCirculo = new JButton("Círculo");
     private JButton jbTriangulo = new JButton("Triângulo");
     private JButton jbRetangulo = new JButton("Retângulo");
     private JButton jbLimpaTela = new JButton("Limpar Tela");
-    
+    private JLabel jlRedesenhar = new JLabel("Redesenhar:  ");
+    private JComboBox<TiposPrimitivos> jcbRedesenhar = new JComboBox<>(TiposPrimitivos.values());
     // barra de menu
     private JToolBar barraComandos = new JToolBar();
     
     // ED - guarda todas as figuras desenhadas
-    private Armazenador armazenador;
+    private Armazenador armazenador = new Armazenador();
     
     // Painel de desenho
-    private PainelDesenho areaDesenho = new PainelDesenho(msg, tipo);
+    private PainelDesenho areaDesenho = new PainelDesenho(msg, tipo, armazenador);
 
     /**
      * Gui - define janela de largura e altura
@@ -51,6 +53,8 @@ class Gui extends JFrame {
         barraComandos.add(jbTriangulo);
         barraComandos.add(jbRetangulo);
         barraComandos.add(jbLimpaTela);
+        barraComandos.add(jlRedesenhar);
+        barraComandos.add(jcbRedesenhar);
         add(barraComandos, BorderLayout.NORTH);                
         add(areaDesenho, BorderLayout.CENTER);                
         add(msg, BorderLayout.SOUTH);
@@ -62,6 +66,7 @@ class Gui extends JFrame {
         jbTriangulo.addActionListener(eventos);
         jbRetangulo.addActionListener(eventos);
         jbLimpaTela.addActionListener(eventos);
+        jcbRedesenhar.addActionListener(eventos);
     }
 
     /**
@@ -95,6 +100,14 @@ class Gui extends JFrame {
             if (event.getSource() == jbLimpaTela){
                 areaDesenho.limparTela();
             }
+            if (event.getSource() == jcbRedesenhar){
+                tipo = (TiposPrimitivos)jcbRedesenhar.getSelectedItem();
+                ArrayList<Figura> figurasRedesenhar = armazenador.getPorTipo(tipo);
+                for(Figura x: figurasRedesenhar){
+                    areaDesenho.desenharFigura(x);
+                }
+                
+            }
             
             if (tipo == TiposPrimitivos.PONTO) {
                 // Enviando a Forma a ser desenhada e a cor da linha
@@ -115,7 +128,7 @@ class Gui extends JFrame {
             if (tipo == TiposPrimitivos.RETANGULO) {
                 // Enviando a Forma a ser desenhada e a cor da linha
                 areaDesenho.setTipo( tipo );
-            }
+            }            
         }
     } 
 }

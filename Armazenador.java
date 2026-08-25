@@ -45,6 +45,9 @@ public class Armazenador
             if(f.getTipo() == tipo){
                 resultado.add(f);
             }
+            else if(tipo == TiposPrimitivos.TODOS){
+                resultado.add(f);
+            }
         }
         return resultado;
     }

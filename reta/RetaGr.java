@@ -215,8 +215,7 @@ public class RetaGr extends Reta {
                 ponto.desenharPonto(g);            
                 y1--;
             }
-        }
-        
+        }       
         
         
         
@@ -229,5 +228,15 @@ public class RetaGr extends Reta {
         // desenha nome do reta.Reta
         g.setColor(getCorNomeReta());
         g.drawString(getNomeReta(), (int)getX() + getDiametro(), (int)getY());*/
+    }
+    
+    void desenharRetaLib(Graphics g){
+        //Pega os pontos P1 e P2
+        int x1,y1,x2,y2;
+        x1 = (int)getP1().getX();
+        x2 = (int)getP2().getX();
+        y1 = (int)getP1().getY();
+        y2 = (int)getP2().getY();
+        g.drawLine(x1,y1,x2,y2);        
     }
 }

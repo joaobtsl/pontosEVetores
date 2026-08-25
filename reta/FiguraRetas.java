@@ -27,5 +27,6 @@ public class FiguraRetas {
                     
             RetaGr p = new RetaGr(p1, p2, cor, nome, diametro);
             p.desenharReta(g);
+            //p.desenharRetaLib(g);
     }
 }
