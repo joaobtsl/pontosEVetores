@@ -18,7 +18,8 @@ class Gui extends JFrame {
     private JButton jbCirculo = new JButton("Círculo");
     private JButton jbTriangulo = new JButton("Triângulo");
     private JButton jbRetangulo = new JButton("Retângulo");
-
+    private JButton jbLimpaTela = new JButton("Limpar Tela");
+    
     // barra de menu
     private JToolBar barraComandos = new JToolBar();
     
@@ -49,6 +50,7 @@ class Gui extends JFrame {
         barraComandos.add(jbCirculo);
         barraComandos.add(jbTriangulo);
         barraComandos.add(jbRetangulo);
+        barraComandos.add(jbLimpaTela);
         add(barraComandos, BorderLayout.NORTH);                
         add(areaDesenho, BorderLayout.CENTER);                
         add(msg, BorderLayout.SOUTH);
@@ -59,6 +61,7 @@ class Gui extends JFrame {
         jbCirculo.addActionListener(eventos);
         jbTriangulo.addActionListener(eventos);
         jbRetangulo.addActionListener(eventos);
+        jbLimpaTela.addActionListener(eventos);
     }
 
     /**
@@ -89,7 +92,10 @@ class Gui extends JFrame {
             if (event.getSource() == jbRetangulo){
                 tipo = TiposPrimitivos.RETANGULO;
             }
-
+            if (event.getSource() == jbLimpaTela){
+                areaDesenho.limparTela();
+            }
+            
             if (tipo == TiposPrimitivos.PONTO) {
                 // Enviando a Forma a ser desenhada e a cor da linha
                 areaDesenho.setTipo( tipo );
