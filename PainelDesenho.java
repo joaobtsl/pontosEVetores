@@ -6,7 +6,7 @@ import triangulo.FiguraTriangulos;
 import retangulo.FiguraRetangulos;
 
 
-import java.awt.Graphics;
+import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
@@ -37,10 +37,11 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     int raio;
     int nPto = 0;
     Armazenador armazenador = new Armazenador();
-    int espessura;
+    int espessura = 5;
+    Color cor = Color.BLACK;
 
     /**
-     * COnstrutor para objetos da classe PainelDesenho
+     * Construtor para objetos da classe PainelDesenho
      */
     public PainelDesenho(JLabel msg, TiposPrimitivos tipo, Armazenador armazenador) {
         this.tipo = tipo;
@@ -60,6 +61,10 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
 
     public void setEspessura(int espessura) {
         this.espessura = espessura;
+    }
+
+    public void setCor(Color cor) {
+        this.cor = cor;
     }
 
     public TiposPrimitivos getTipo(){
@@ -126,7 +131,14 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             }
             else{
                 primeiraVez = true;
-                armazenador.add(new Figura(2, TiposPrimitivos.RETA, p1, p2));
+                armazenador.add(new Figura(
+                        2,
+                        TiposPrimitivos.RETA,
+                        p1,
+                        p2,
+                        espessura,
+                        cor
+                ));
             }
         }
         else if(tipo == TiposPrimitivos.CIRCULO){
