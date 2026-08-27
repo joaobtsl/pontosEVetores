@@ -84,7 +84,8 @@ public class CirculoGr extends Circulo {
         super(pc, raio);
         setCorCirculo(cor);     
         setCorNomeCirculo(Color.black);     
-        setNomeCirculo(nome);     
+        setNomeCirculo(nome);
+        setDiametro((espessura));
     }
 
     /**
@@ -168,6 +169,7 @@ public class CirculoGr extends Circulo {
         this.diametro = diametro;
     }
 
+
     /**
      * desenha um circulo.Circulo utilizando o oval
      * 
@@ -178,10 +180,10 @@ public class CirculoGr extends Circulo {
         double x;
         double y;
         PontoGr ponto;
-        for(theta = 0; theta <=45;theta = theta += 0.001){
+        for(theta = 0; theta <=2*Math.PI;theta = theta += 0.001){
             x = getPc().getX() + getRaio() * Math.cos(theta);
             y = getPc().getY() + getRaio() * Math.sin(theta);
-            ponto = new PontoGr((int)x,(int)y);             
+            ponto = new PontoGr((int)x,(int)y, Color.BLACK, diametro);
             ponto.desenharPonto(g);     
         }
         
