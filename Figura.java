@@ -49,11 +49,19 @@ public class Figura
     /**
      * Construtor para objetos da classe Figura com três pontos
      */
-    public Figura(int qtdPontos, TiposPrimitivos tipo, Ponto P1, Ponto P2, Ponto P3, int espessura, Color cor)
+    public Figura(
+            int qtdPontos,
+            TiposPrimitivos tipo,
+            Ponto P1,
+            Ponto P2,
+            Ponto P3,
+            int espessura,
+            Color cor)
     {
         // inicializa variáveis de instância
         this.qtdPontos = qtdPontos;
         this.tipo = tipo;
+        this.espessura = espessura;
         
         //guardar pontos
         this.pontos[1] = P1;
