@@ -30,7 +30,9 @@ public class TesteArm {
         Figura f2 = new Figura(
                 1,
                 TiposPrimitivos.PONTO,
-                p4
+                p4,
+                5,
+                Color.BLACK
         );
 
         Armazenador arm = new Armazenador();
@@ -41,7 +43,7 @@ public class TesteArm {
         System.out.println(arm);
 
         System.out.println("Removendo f1");
-        arm.remover(1);
+        arm.remover(0);
 
         System.out.println(arm);
     }

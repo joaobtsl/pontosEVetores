@@ -118,7 +118,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             primeiraVez = true;
             
             // guarda o ponto na ED
-            armazenador.add(new Figura(1, TiposPrimitivos.PONTO, new Ponto(xMouse, yMouse)));
+            armazenador.add(new Figura(1, TiposPrimitivos.PONTO, new Ponto(xMouse, yMouse), espessura, cor));
         }
         else if(tipo == TiposPrimitivos.RETA){
             xMouse = e.getX();
