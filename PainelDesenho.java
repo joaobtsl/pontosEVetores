@@ -37,6 +37,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     int raio;
     int nPto = 0;
     Armazenador armazenador = new Armazenador();
+    int espessura;
 
     /**
      * COnstrutor para objetos da classe PainelDesenho
@@ -57,6 +58,10 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
         this.tipo = tipo;
     }
 
+    public void setEspessura(int espessura) {
+        this.espessura = espessura;
+    }
+
     public TiposPrimitivos getTipo(){
         return this.tipo;
     }
@@ -69,24 +74,24 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     public void paintComponent(Graphics g) {   
         if (! primeiraVez) {
             if(tipo == TiposPrimitivos.PONTO){
-            FiguraPontos.desenharPonto(g, xMouse, yMouse, "p"+nPto, 5);
+            FiguraPontos.desenharPonto(g, xMouse, yMouse, "p"+nPto, espessura);
             //ponto.FiguraPontos.desenharPontosAleatorios(g, 1000, 10);
             }
             else if(tipo == TiposPrimitivos.RETA){
                 p2 = new Ponto(xMouse, yMouse);
-                FiguraRetas.desenharReta(g, p1, p2, "p"+nPto, 5);
+                FiguraRetas.desenharReta(g, p1, p2, "p"+nPto, espessura);
             }
             else if(tipo == TiposPrimitivos.CIRCULO){
                 p2 = new Ponto(xMouse, yMouse);
-                FiguraCirculos.desenharCirculo(g,p1,p2,"",5);
+                FiguraCirculos.desenharCirculo(g,p1,p2,"",espessura);
             }
             else if(tipo == TiposPrimitivos.TRIANGULO && terceiraVez){
                 p3 = new Ponto(xMouse, yMouse);
-                FiguraTriangulos.desenharTriangulo(g, p1, p2,p3, "p"+nPto, 5);
+                FiguraTriangulos.desenharTriangulo(g, p1, p2,p3, "p"+nPto, espessura);
             }
             else if(tipo == TiposPrimitivos.RETANGULO){
                 p2 = new Ponto(xMouse, yMouse);
-                FiguraRetangulos.desenharRetangulo(g, p1, p2, "p"+nPto, 5);
+                FiguraRetangulos.desenharRetangulo(g, p1, p2, "p"+nPto, espessura);
             }
         }
     }

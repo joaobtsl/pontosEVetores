@@ -2,10 +2,12 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 /**
  * TiposPrimitivos - constantes com os tipos de primitivos
- * 
+ *
  * @author Julio
  * @version 20260803
  */
@@ -21,7 +23,11 @@ class Gui extends JFrame {
     private JButton jbRetangulo = new JButton("Retângulo");
     private JButton jbLimpaTela = new JButton("Limpar Tela");
     private JLabel jlRedesenhar = new JLabel("Redesenhar:  ");
+    private JLabel jlEspessura = new JLabel("Espessura");
+    private JSlider jsEspessura = new JSlider(2, 10, 5);
     private JComboBox<TiposPrimitivos> jcbRedesenhar = new JComboBox<>(TiposPrimitivos.values());
+
+
     // barra de menu
     private JToolBar barraComandos = new JToolBar();
     
@@ -53,9 +59,21 @@ class Gui extends JFrame {
         barraComandos.add(jbTriangulo);
         barraComandos.add(jbRetangulo);
         barraComandos.add(jbLimpaTela);
+
+        barraComandos.add((Box.createHorizontalGlue()));
+
+        barraComandos.add(jlEspessura);
+        barraComandos.add(jsEspessura);
+        barraComandos.add(Box.createHorizontalStrut(20));
+        jsEspessura.setPreferredSize(new Dimension(120, 20));
+        jsEspessura.setMaximumSize(new Dimension(120, 20));
+
         barraComandos.add(jlRedesenhar);
         barraComandos.add(jcbRedesenhar);
-        add(barraComandos, BorderLayout.NORTH);                
+        jcbRedesenhar.setPreferredSize(new Dimension(220, 20));
+        jcbRedesenhar.setMaximumSize(new Dimension(220, 20));
+
+        add(barraComandos, BorderLayout.NORTH);
         add(areaDesenho, BorderLayout.CENTER);                
         add(msg, BorderLayout.SOUTH);
 
@@ -67,6 +85,13 @@ class Gui extends JFrame {
         jbRetangulo.addActionListener(eventos);
         jbLimpaTela.addActionListener(eventos);
         jcbRedesenhar.addActionListener(eventos);
+
+        jsEspessura.addChangeListener(new ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent e) {
+                areaDesenho.setEspessura(jsEspessura.getValue());
+            }
+        });
     }
 
     /**
@@ -81,6 +106,8 @@ class Gui extends JFrame {
          * @param event A parameter
          */
         public void actionPerformed(ActionEvent event) {            
+
+            areaDesenho.setEspessura(jsEspessura.getValue());
 
             if (event.getSource() == jbPonto){
                 tipo = TiposPrimitivos.PONTO;
