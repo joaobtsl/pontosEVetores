@@ -230,7 +230,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
         //ponto.FiguraPontos.desenharPontosAleatorios(g, 1000, 10);
         }
         else if(figura.getTipo() == TiposPrimitivos.RETA){            
-            FiguraRetas.desenharReta(g, figura.getP1(), figura.getP2(), "p"+nPto, 5);
+            FiguraRetas.desenharReta(g, figura.getP1(), figura.getP2(), "p"+nPto, figura.getEspessura());
         }
         else if(figura.getTipo() == TiposPrimitivos.CIRCULO){            
             FiguraCirculos.desenharCirculo(g,figura.getP1(),figura.getP2(),"",5);
