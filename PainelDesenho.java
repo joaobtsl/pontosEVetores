@@ -153,7 +153,13 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             else{
                 primeiraVez = true;
                 // guarda na ED
-                armazenador.add(new Figura(2, TiposPrimitivos.CIRCULO, p1, p2));
+                armazenador.add(new Figura(2,
+                        TiposPrimitivos.CIRCULO,
+                        p1,
+                        p2,
+                        espessura,
+                        cor
+                ));
             }
         }
         else if(tipo == TiposPrimitivos.TRIANGULO){
@@ -176,7 +182,14 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                 primeiraVez = true;
                 nPto++;
                 // guarda na ED
-                armazenador.add(new Figura(3, TiposPrimitivos.TRIANGULO, p1, p2, p3));
+                armazenador.add(new Figura(3,
+                        TiposPrimitivos.TRIANGULO,
+                        p1,
+                        p2,
+                        p3,
+                        espessura,
+                        cor
+                ));
             }
         }
         else if(tipo == TiposPrimitivos.RETANGULO){
@@ -190,7 +203,13 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             }
             else{
                 primeiraVez = true;
-                armazenador.add(new Figura(2, TiposPrimitivos.RETANGULO, p1, p2));
+                armazenador.add(new Figura(2,
+                        TiposPrimitivos.RETANGULO,
+                        p1,
+                        p2,
+                        espessura,
+                        cor
+                ));
             }
             
         }
@@ -222,24 +241,62 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
         this.msg.setText("("+e.getX() + ", " + e.getY() + ")");
         //System.out.println("("+e.getX() + ", " + e.getY() + ")");
     }
-    
+
+    /**
+     * Desenha uma figura no painel de desenho de acordo com seu tipo primitivo.
+     * A figura pode ser um ponto, reta, círculo, triângulo ou retângulo, e será
+     * desenhada utilizando métodos especializados para cada tipo.
+     *
+     * @param figura Figura a ser desenhada, contendo informações como tipo, pontos, espessura e cor.
+     */
     public void desenharFigura(Figura figura){
         Graphics g = getGraphics();
+
         if(figura.getTipo() == TiposPrimitivos.PONTO){
-        FiguraPontos.desenharPonto(g, (int)figura.getP1().getX(),(int)figura.getP1().getY(), "p"+nPto, 5);
-        //ponto.FiguraPontos.desenharPontosAleatorios(g, 1000, 10);
+            FiguraPontos.desenharPonto(
+                    g,
+                    (int) figura.getP1().getX(),
+                    (int) figura.getP1().getY(),
+                    "p" + nPto,
+                    figura.getEspessura()
+            );
         }
-        else if(figura.getTipo() == TiposPrimitivos.RETA){            
-            FiguraRetas.desenharReta(g, figura.getP1(), figura.getP2(), "p"+nPto, figura.getEspessura());
+        else if(figura.getTipo() == TiposPrimitivos.RETA){
+            FiguraRetas.desenharReta(
+                    g,
+                    figura.getP1(),
+                    figura.getP2(),
+                    "p" + nPto,
+                    figura.getEspessura()
+            );
         }
-        else if(figura.getTipo() == TiposPrimitivos.CIRCULO){            
-            FiguraCirculos.desenharCirculo(g,figura.getP1(),figura.getP2(),"",5);
+        else if(figura.getTipo() == TiposPrimitivos.CIRCULO){
+            FiguraCirculos.desenharCirculo(
+                    g,
+                    figura.getP1(),
+                    figura.getP2(),
+                    "",
+                    figura.getEspessura()
+            );
         }
-        else if(figura.getTipo() == TiposPrimitivos.TRIANGULO){            
-            FiguraTriangulos.desenharTriangulo(g, figura.getP1(), figura.getP2(),figura.getP3(), "p"+nPto, 5);
+        else if(figura.getTipo() == TiposPrimitivos.TRIANGULO){
+            FiguraTriangulos.desenharTriangulo(
+                    g,
+                    figura.getP1(),
+                    figura.getP2(),
+                    figura.getP3(),
+                    "p" + nPto,
+                    figura.getEspessura()
+            );
         }
-        else if(figura.getTipo() == TiposPrimitivos.RETANGULO){            
-            FiguraRetangulos.desenharRetangulo(g, figura.getP1(), figura.getP2(), "p"+nPto, 5);
+        else if(figura.getTipo() == TiposPrimitivos.RETANGULO){
+            FiguraRetangulos.desenharRetangulo(
+                    g,
+                    figura.getP1(),
+                    figura.getP2(),
+                    "p" + nPto,
+                    figura.getEspessura()
+            );
         }
     }
     
