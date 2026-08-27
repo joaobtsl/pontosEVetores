@@ -62,6 +62,7 @@ public class Figura
         this.qtdPontos = qtdPontos;
         this.tipo = tipo;
         this.espessura = espessura;
+        this.cor = cor;
         
         //guardar pontos
         this.pontos[1] = P1;
