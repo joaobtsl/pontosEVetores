@@ -1,4 +1,5 @@
 import ponto.Ponto;
+import java.awt.Color;
 /**
  * Classe para armazernar informações de uma figura.
  * 
@@ -11,6 +12,9 @@ public class Figura
     private int qtdPontos = 0;
     private TiposPrimitivos tipo;
     private Ponto[] pontos = new Ponto[4];
+
+    private int espessura;
+    private Color cor;
     
     /**
      * Construtor para objetos da classe Figura com um ponto
@@ -33,6 +37,8 @@ public class Figura
         // inicializa variáveis de instância
         this.qtdPontos = qtdPontos;
         this.tipo = tipo;
+        this.espessura = espessura;
+        this.cor = cor;
         
         //guardar pontos
         this.pontos[1] = P1;
@@ -99,4 +105,22 @@ public class Figura
     public Ponto getP3() {
         return pontos[3];
     }
+
+    /**
+     * Obtém o valor da espessura da figura
+     *
+     * @return a espessura da figura
+     */
+    public int getEspessura() {
+        return espessura;
+}
+
+    /**
+     * Obtém a cor da figura
+     *
+     * @return a cor da figura
+     */
+    public Color getCor() {
+        return cor;
+}
 }
