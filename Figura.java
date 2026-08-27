@@ -32,7 +32,7 @@ public class Figura
     /**
      * Construtor para objetos da classe Figura com dois pontos
      */
-    public Figura(int qtdPontos, TiposPrimitivos tipo, Ponto P1, Ponto P2)
+    public Figura(int qtdPontos, TiposPrimitivos tipo, Ponto P1, Ponto P2, int espessura, Color cor)
     {
         // inicializa variáveis de instância
         this.qtdPontos = qtdPontos;
@@ -49,7 +49,7 @@ public class Figura
     /**
      * Construtor para objetos da classe Figura com três pontos
      */
-    public Figura(int qtdPontos, TiposPrimitivos tipo, Ponto P1, Ponto P2, Ponto P3)
+    public Figura(int qtdPontos, TiposPrimitivos tipo, Ponto P1, Ponto P2, Ponto P3, int espessura, Color cor)
     {
         // inicializa variáveis de instância
         this.qtdPontos = qtdPontos;
