@@ -20,11 +20,7 @@ public class FiguraRetangulos {
      * @param nome String nome do ponto
      * @param diametro int diametro do ponto
      */
-    public static void desenharRetangulo(Graphics g, Ponto p1, Ponto p2, String nome, int diametro){
-            Color cor = new Color((int) (Math.random() * 256),  
-                    (int) (Math.random() * 256),  
-                    (int) (Math.random() * 256));
-                    
+    public static void desenharRetangulo(Graphics g, Ponto p1, Ponto p2, String nome, int diametro, Color cor){
             RetanguloGr p = new RetanguloGr(p1, p2, cor, nome, diametro);
             p.desenharRetangulo(g);
     }

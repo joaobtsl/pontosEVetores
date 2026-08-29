@@ -79,7 +79,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     public void paintComponent(Graphics g) {   
         if (! primeiraVez) {
             if(tipo == TiposPrimitivos.PONTO){
-            FiguraPontos.desenharPonto(g, xMouse, yMouse, "p"+nPto, espessura);
+            FiguraPontos.desenharPonto(g, xMouse, yMouse, "p"+nPto, espessura, cor);
             //ponto.FiguraPontos.desenharPontosAleatorios(g, 1000, 10);
             }
             else if(tipo == TiposPrimitivos.RETA){
@@ -92,11 +92,11 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             }
             else if(tipo == TiposPrimitivos.TRIANGULO && terceiraVez){
                 p3 = new Ponto(xMouse, yMouse);
-                FiguraTriangulos.desenharTriangulo(g, p1, p2,p3, "p"+nPto, espessura);
+                FiguraTriangulos.desenharTriangulo(g, p1, p2,p3, "p"+nPto, espessura, cor);
             }
             else if(tipo == TiposPrimitivos.RETANGULO){
                 p2 = new Ponto(xMouse, yMouse);
-                FiguraRetangulos.desenharRetangulo(g, p1, p2, "p"+nPto, espessura);
+                FiguraRetangulos.desenharRetangulo(g, p1, p2, "p"+nPto, espessura, cor);
             }
         }
     }
@@ -258,7 +258,8 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                     (int) figura.getP1().getX(),
                     (int) figura.getP1().getY(),
                     "p" + nPto,
-                    figura.getEspessura()
+                    figura.getEspessura(),
+                    figura.getCor()
             );
         }
         else if(figura.getTipo() == TiposPrimitivos.RETA){
@@ -287,7 +288,8 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                     figura.getP2(),
                     figura.getP3(),
                     "p" + nPto,
-                    figura.getEspessura()
+                    figura.getEspessura(),
+                    figura.getCor()
             );
         }
         else if(figura.getTipo() == TiposPrimitivos.RETANGULO){
@@ -296,7 +298,8 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                     figura.getP1(),
                     figura.getP2(),
                     "p" + nPto,
-                    figura.getEspessura()
+                    figura.getEspessura(),
+                    figura.getCor()
             );
         }
     }
