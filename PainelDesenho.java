@@ -84,7 +84,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             }
             else if(tipo == TiposPrimitivos.RETA){
                 p2 = new Ponto(xMouse, yMouse);
-                FiguraRetas.desenharReta(g, p1, p2, "p"+nPto, espessura);
+                FiguraRetas.desenharReta(g, p1, p2, "p"+nPto, espessura, cor);
             }
             else if(tipo == TiposPrimitivos.CIRCULO){
                 p2 = new Ponto(xMouse, yMouse);
@@ -267,7 +267,8 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                     figura.getP1(),
                     figura.getP2(),
                     "p" + nPto,
-                    figura.getEspessura()
+                    figura.getEspessura(),
+                    figura.getCor()
             );
         }
         else if(figura.getTipo() == TiposPrimitivos.CIRCULO){
