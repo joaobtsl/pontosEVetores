@@ -88,7 +88,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             }
             else if(tipo == TiposPrimitivos.CIRCULO){
                 p2 = new Ponto(xMouse, yMouse);
-                FiguraCirculos.desenharCirculo(g,p1,p2,"",espessura);
+                FiguraCirculos.desenharCirculo(g,p1,p2,"",espessura, cor);
             }
             else if(tipo == TiposPrimitivos.TRIANGULO && terceiraVez){
                 p3 = new Ponto(xMouse, yMouse);
@@ -278,7 +278,8 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                     figura.getP1(),
                     figura.getP2(),
                     "",
-                    figura.getEspessura()
+                    figura.getEspessura(),
+                    figura.getCor()
             );
         }
         else if(figura.getTipo() == TiposPrimitivos.TRIANGULO){
