@@ -360,7 +360,8 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
      * @param figuras
      */
     public void redesenhar(ArrayList<Figura> figuras){
-    figurasVisiveis.addAll(figuras);
-    repaint();
-}
+        figurasVisiveis.clear();
+        figurasVisiveis.addAll(figuras);
+        repaint();
+    }
 }
