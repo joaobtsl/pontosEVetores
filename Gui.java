@@ -130,12 +130,8 @@ class Gui extends JFrame {
             if (event.getSource() == jcbRedesenhar){
                 tipo = (TiposPrimitivos)jcbRedesenhar.getSelectedItem();
                 ArrayList<Figura> figurasRedesenhar = armazenador.getPorTipo(tipo);
-                for(Figura x: figurasRedesenhar){
-                    areaDesenho.desenharFigura(x);
-                }
-                
+                areaDesenho.redesenhar(figurasRedesenhar);
             }
-            
             if (tipo == TiposPrimitivos.PONTO) {
                 // Enviando a Forma a ser desenhada e a cor da linha
                 areaDesenho.setTipo( tipo );

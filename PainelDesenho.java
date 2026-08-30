@@ -12,6 +12,7 @@ import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
+import java.util.ArrayList;
 
 /**
  * Painel para desenhar primitivos graficos
@@ -39,6 +40,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     Armazenador armazenador = new Armazenador();
     int espessura = 5;
     Color cor = Color.BLACK;
+    ArrayList<Figura> figurasVisiveis = new ArrayList<>();
 
     /**
      * Construtor para objetos da classe PainelDesenho
@@ -76,11 +78,17 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
      *
      * @param g A parameter
      */
-    public void paintComponent(Graphics g) {   
-        if (! primeiraVez) {
+    @Override
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        for (Figura figura : figurasVisiveis) {
+            desenharFigura(g, figura);
+        }
+
+        if (!primeiraVez) {
             if(tipo == TiposPrimitivos.PONTO){
-            FiguraPontos.desenharPonto(g, xMouse, yMouse, "p"+nPto, espessura, cor);
-            //ponto.FiguraPontos.desenharPontosAleatorios(g, 1000, 10);
+                FiguraPontos.desenharPonto(g, xMouse, yMouse, "p"+nPto, espessura, cor);
             }
             else if(tipo == TiposPrimitivos.RETA){
                 p2 = new Ponto(xMouse, yMouse);
@@ -88,11 +96,11 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             }
             else if(tipo == TiposPrimitivos.CIRCULO){
                 p2 = new Ponto(xMouse, yMouse);
-                FiguraCirculos.desenharCirculo(g,p1,p2,"",espessura, cor);
+                FiguraCirculos.desenharCirculo(g, p1, p2, "", espessura, cor);
             }
             else if(tipo == TiposPrimitivos.TRIANGULO && terceiraVez){
                 p3 = new Ponto(xMouse, yMouse);
-                FiguraTriangulos.desenharTriangulo(g, p1, p2,p3, "p"+nPto, espessura, cor);
+                FiguraTriangulos.desenharTriangulo(g, p1, p2, p3, "p"+nPto, espessura, cor);
             }
             else if(tipo == TiposPrimitivos.RETANGULO){
                 p2 = new Ponto(xMouse, yMouse);
@@ -107,114 +115,149 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
      *
      * @param e MouseEvent - click do mouse
      */
-    public void mousePressed(MouseEvent e) { 
+    public void mousePressed(MouseEvent e) {
         if(tipo == TiposPrimitivos.PONTO){
             primeiraVez = false;
             xMouse = e.getX();
             yMouse = e.getY();
-            Graphics g = getGraphics();  
-            paint(g); // Aciona paintComponent
-            nPto++; 
+            nPto++;
             primeiraVez = true;
-            
-            // guarda o ponto na ED
-            armazenador.add(new Figura(1, TiposPrimitivos.PONTO, new Ponto(xMouse, yMouse), espessura, cor));
+
+            Figura figura = new Figura(
+                    1,
+                    TiposPrimitivos.PONTO,
+                    new Ponto(xMouse, yMouse),
+                    espessura,
+                    cor
+            );
+
+            armazenador.add(figura);
+            figurasVisiveis.add(figura);
+            repaint();
         }
+
         else if(tipo == TiposPrimitivos.RETA){
             xMouse = e.getX();
             yMouse = e.getY();
-            Graphics g = getGraphics();
-            paint(g);
+
             if(primeiraVez){
-               primeiraVez = false;
-               p1 = new Ponto(xMouse, yMouse);
+                primeiraVez = false;
+                p1 = new Ponto(xMouse, yMouse);
+                repaint();
             }
             else{
+                p2 = new Ponto(xMouse, yMouse);
                 primeiraVez = true;
-                armazenador.add(new Figura(
+
+                Figura figura = new Figura(
                         2,
                         TiposPrimitivos.RETA,
                         p1,
                         p2,
                         espessura,
                         cor
-                ));
+                );
+
+                armazenador.add(figura);
+                figurasVisiveis.add(figura);
+                repaint();
             }
         }
+
         else if(tipo == TiposPrimitivos.CIRCULO){
             xMouse = e.getX();
-            yMouse = e.getY();            
-            Graphics g = getGraphics();
-            paint(g);
+            yMouse = e.getY();
+
             if(primeiraVez){
-               primeiraVez = false;
-               p1 = new Ponto(xMouse, yMouse);
+                primeiraVez = false;
+                p1 = new Ponto(xMouse, yMouse);
+                repaint();
             }
             else{
+                p2 = new Ponto(xMouse, yMouse);
                 primeiraVez = true;
-                // guarda na ED
-                armazenador.add(new Figura(2,
+
+                Figura figura = new Figura(
+                        2,
                         TiposPrimitivos.CIRCULO,
                         p1,
                         p2,
                         espessura,
                         cor
-                ));
+                );
+
+                armazenador.add(figura);
+                figurasVisiveis.add(figura);
+                repaint();
             }
         }
+
         else if(tipo == TiposPrimitivos.TRIANGULO){
             xMouse = e.getX();
-            yMouse = e.getY();            
-            Graphics g = getGraphics();
-            paint(g);
-            
+            yMouse = e.getY();
+
             if(primeiraVez){
-               primeiraVez = false;
-               p1 = new Ponto(xMouse, yMouse);
-               segundaVez = true;
+                primeiraVez = false;
+                p1 = new Ponto(xMouse, yMouse);
+                segundaVez = true;
+                repaint();
             }
             else if(segundaVez){
                 segundaVez = false;
                 terceiraVez = true;
                 p2 = new Ponto(xMouse, yMouse);
-            }else if(terceiraVez){
+                repaint();
+            }
+            else if(terceiraVez){
+                p3 = new Ponto(xMouse, yMouse);
                 terceiraVez = false;
                 primeiraVez = true;
                 nPto++;
-                // guarda na ED
-                armazenador.add(new Figura(3,
+
+                Figura figura = new Figura(
+                        3,
                         TiposPrimitivos.TRIANGULO,
                         p1,
                         p2,
                         p3,
                         espessura,
                         cor
-                ));
+                );
+
+                armazenador.add(figura);
+                figurasVisiveis.add(figura);
+                repaint();
             }
         }
+
         else if(tipo == TiposPrimitivos.RETANGULO){
             xMouse = e.getX();
             yMouse = e.getY();
-            Graphics g = getGraphics();
-            paint(g);
+
             if(primeiraVez){
-               primeiraVez = false;
-               p1 = new Ponto(xMouse, yMouse);
+                primeiraVez = false;
+                p1 = new Ponto(xMouse, yMouse);
+                repaint();
             }
             else{
+                p2 = new Ponto(xMouse, yMouse);
                 primeiraVez = true;
-                armazenador.add(new Figura(2,
+
+                Figura figura = new Figura(
+                        2,
                         TiposPrimitivos.RETANGULO,
                         p1,
                         p2,
                         espessura,
                         cor
-                ));
-            }
-            
-        }
+                );
 
-    }     
+                armazenador.add(figura);
+                figurasVisiveis.add(figura);
+                repaint();
+            }
+        }
+    }
 
     public void mouseReleased(MouseEvent e) { 
     }           
@@ -249,8 +292,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
      *
      * @param figura Figura a ser desenhada, contendo informações como tipo, pontos, espessura e cor.
      */
-    public void desenharFigura(Figura figura){
-        Graphics g = getGraphics();
+    public void desenharFigura(Graphics g, Figura figura){
 
         if(figura.getTipo() == TiposPrimitivos.PONTO){
             FiguraPontos.desenharPonto(
@@ -309,11 +351,16 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
      * Limpa a tela sem esvaziar a ED.
      */
     public void limparTela(){
-        Graphics g = getGraphics();
-        if (g == null) {
-            return;
-        }
-        g.setColor(getBackground());
-        g.fillRect(0, 0, getWidth(), getHeight());
+        figurasVisiveis.clear();
+        repaint();
     }
+
+    /**
+     *
+     * @param figuras
+     */
+    public void redesenhar(ArrayList<Figura> figuras){
+    figurasVisiveis.addAll(figuras);
+    repaint();
+}
 }
