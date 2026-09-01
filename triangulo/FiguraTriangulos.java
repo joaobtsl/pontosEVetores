@@ -20,11 +20,7 @@ public class FiguraTriangulos {
      * @param nome String nome do ponto
      * @param diametro int diametro do ponto
      */
-    public static void desenharTriangulo(Graphics g, Ponto p1, Ponto p2, Ponto p3, String nome, int diametro){
-            Color cor = new Color((int) (Math.random() * 256),  
-                    (int) (Math.random() * 256),  
-                    (int) (Math.random() * 256));
-                    
+    public static void desenharTriangulo(Graphics g, Ponto p1, Ponto p2, Ponto p3, String nome, int diametro, Color cor){
             TrianguloGr p = new TrianguloGr(p1, p2,p3, cor, nome, diametro);
             p.desenharTriangulo(g);
     }

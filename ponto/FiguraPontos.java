@@ -17,10 +17,7 @@ public class FiguraPontos {
      * @param nome String nome do ponto
      * @param diametro int diametro do ponto
      */
-    public static void desenharPonto(Graphics g, int x, int y, String nome, int diametro){
-            Color cor = new Color((int) (Math.random() * 256),  
-                    (int) (Math.random() * 256),  
-                    (int) (Math.random() * 256));
+    public static void desenharPonto(Graphics g, int x, int y, String nome, int diametro, Color cor){
             PontoGr p = new PontoGr(x, y, cor, nome, diametro);
             p.desenharPonto(g);
     }

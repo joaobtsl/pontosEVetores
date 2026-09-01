@@ -19,11 +19,8 @@ public class FiguraCirculos {
      * @param nome String nome do ponto
      * @param diametro int diametro do ponto
      */
-    public static void desenharCirculo(Graphics g, Ponto p1, Ponto p2, String nome, int espessura){            
-            Color cor = new Color((int) (Math.random() * 256),  
-                    (int) (Math.random() * 256),  
-                    (int) (Math.random() * 256));
-            double raio = Math.sqrt((p2.getX()-p1.getX())*(p2.getX()-p1.getX())+(p2.getY()-p1.getY())*(p2.getY()-p1.getY()));        
+    public static void desenharCirculo(Graphics g, Ponto p1, Ponto p2, String nome, int espessura, Color cor){
+            double raio = Math.sqrt((p2.getX()-p1.getX())*(p2.getX()-p1.getX())+(p2.getY()-p1.getY())*(p2.getY()-p1.getY()));
             CirculoGr p = new CirculoGr(p1, raio, cor, nome, espessura);
             p.desenharCirculo(g);
     }

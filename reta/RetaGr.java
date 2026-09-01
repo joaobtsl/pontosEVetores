@@ -187,11 +187,11 @@ public class RetaGr extends Reta {
             
             PontoGr ponto;
             while(y1>=y2){                
-                ponto = new PontoGr((int)x1,(int)y1); 
-                ponto.desenharPonto(g);            
+                ponto = new PontoGr((int)x1, (int)y1, Color.BLACK, diametro);
+                ponto.desenharPonto(g);
                 y1--;
             }
-        }        
+        }
         else if(Math.abs(x1-x2) > Math.abs(y1-y2)){
             if(x1 < x2){ x2 = x1; x1 = getP2().getX();}
         
@@ -199,7 +199,7 @@ public class RetaGr extends Reta {
             PontoGr ponto;
             while(x1>=x2){
                 y = m*x1 + b;
-                ponto = new PontoGr((int)x1,(int)y);
+                ponto = new PontoGr((int)x1, (int)y, Color.BLACK, diametro);
                 ponto.desenharPonto(g);            
                 x1--;
             }
@@ -211,16 +211,12 @@ public class RetaGr extends Reta {
             PontoGr ponto;
             while(y1>=y2){
                 x = (y1-b)/m;
-                ponto = new PontoGr((int)x,(int)y1); 
+                ponto = new PontoGr((int)x, (int)y1, Color.BLACK, diametro);
                 ponto.desenharPonto(g);            
                 y1--;
             }
         }       
-        
-        
-        
-        
-        
+
         // desenha reta.Reta como um oval
         /*g.setColor(getCorReta());
         g.fillOval((int)getX() -(getDiametro()/2), (int)getY() - (getDiametro()/2), getDiametro(), getDiametro());
