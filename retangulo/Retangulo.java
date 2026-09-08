@@ -51,19 +51,7 @@ public class Retangulo {
     
     public Ponto getP2(){
         return this.p2;
-    }
-    
-    public double calcularM(){
-        // m = (y2-y1)/(x2-x1)
-        double m = (getP2().getY() - getP1().getY())/(getP2().getX() - getP1().getX());
-        return m;
-    }
-     public double calcularB(){
-        //b = y1 - mx1
-        double b = getP1().getY() - calcularM()*getP1().getX();
-        return b;
-    }
-    
+    } 
     
     /**
      * Method toString
