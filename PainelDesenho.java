@@ -81,7 +81,8 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
      * @param g A parameter
      */
     @Override
-    public void paintComponent(Graphics g) {
+    public void paintComponent(Graphics g) {       
+        
         super.paintComponent(g);        
         for (Figura figura : figurasVisiveis) {
             desenharFigura(g, figura);

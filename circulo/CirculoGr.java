@@ -183,7 +183,7 @@ public class CirculoGr extends Circulo {
         for(theta = 0; theta <=2*Math.PI;theta = theta += 0.001){
             x = getPc().getX() + getRaio() * Math.cos(theta);
             y = getPc().getY() + getRaio() * Math.sin(theta);
-            ponto = new PontoGr((int)x,(int)y, Color.BLACK, diametro);
+            ponto = new PontoGr((int)x,(int)y, corCirculo, diametro);
             ponto.desenharPonto(g);     
         }
         
@@ -210,7 +210,7 @@ public class CirculoGr extends Circulo {
     }
     
     public void desenharPonto(int x, int y, Graphics g){ 
-        PontoGr ponto = new PontoGr((int)x,(int)y);             
+        PontoGr ponto = new PontoGr((int)x,(int)y, corCirculo);             
         ponto.desenharPonto(g);        
     }
 }

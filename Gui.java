@@ -22,6 +22,7 @@ class Gui extends JFrame {
     private JButton jbTriangulo = new JButton("Triângulo");
     private JButton jbRetangulo = new JButton("Retângulo");
     private JButton jbLimpaTela = new JButton("Limpar Tela");
+    private JButton jbEscolherCor = new JButton("Escolher Cor");
     private JLabel jlRedesenhar = new JLabel("Redesenhar:  ");
     private JLabel jlEspessura = new JLabel("Espessura");
     private JSlider jsEspessura = new JSlider(2, 10, 5);
@@ -59,6 +60,7 @@ class Gui extends JFrame {
         barraComandos.add(jbTriangulo);
         barraComandos.add(jbRetangulo);
         barraComandos.add(jbLimpaTela);
+        barraComandos.add(jbEscolherCor);
 
         barraComandos.add((Box.createHorizontalGlue()));
 
@@ -85,6 +87,7 @@ class Gui extends JFrame {
         jbRetangulo.addActionListener(eventos);
         jbLimpaTela.addActionListener(eventos);
         jcbRedesenhar.addActionListener(eventos);
+        jbEscolherCor.addActionListener(eventos);
 
         jsEspessura.addChangeListener(new ChangeListener() {
             @Override
@@ -131,6 +134,9 @@ class Gui extends JFrame {
                 tipo = (TiposPrimitivos)jcbRedesenhar.getSelectedItem();
                 ArrayList<Figura> figurasRedesenhar = armazenador.getPorTipo(tipo);
                 areaDesenho.redesenhar(figurasRedesenhar);
+            }
+            if (event.getSource() == jbEscolherCor){
+                areaDesenho.setCor(JColorChooser.showDialog(areaDesenho, "Select a Color", Color.WHITE));
             }
             if (tipo == TiposPrimitivos.PONTO) {
                 // Enviando a Forma a ser desenhada e a cor da linha

@@ -8,9 +8,9 @@ import java.awt.Color;
 import java.awt.Graphics;
 
 public class TrianguloGr extends Triangulo {
-    Color corReta = Color.BLACK; // cor do reta.Reta
-    String nomeReta = ""; // nome do reta.Reta
-    Color corNomeReta  = Color.BLACK; // cor do nome (string) do reta.Reta
+    Color corTriangulo = Color.BLACK; // cor do reta.Reta
+    String nomeTriangulo = ""; // nome do reta.Reta
+    Color corNomeTriangulo  = Color.BLACK; // cor do nome (string) do reta.Reta
     int diametro = 1; // diametro do reta.Reta, default = 1
  
     // Construtores
@@ -23,8 +23,8 @@ public class TrianguloGr extends Triangulo {
     TrianguloGr(Ponto p1, Ponto p2, Ponto p3){
         super(p1, p2, p3);
         setCorTriangulo(Color.black);     
-        setCorNomeReta(Color.black);     
-        setNomeReta("");     
+        setCorNomeTriangulo(Color.black);     
+        setNomeTriangulo("");     
     }
 
     /**
@@ -37,8 +37,8 @@ public class TrianguloGr extends Triangulo {
     TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color cor){
         super(p1, p2,p3);
         setCorTriangulo(cor);     
-        setCorNomeReta(Color.black);     
-        setNomeReta("");     
+        setCorNomeTriangulo(cor);     
+        setNomeTriangulo("");     
     }
 
     /**
@@ -50,8 +50,8 @@ public class TrianguloGr extends Triangulo {
      * @param corReta corReta do reta.Reta a ser construido
      * @param diametro diametro do reta.Reta
      */
-    public TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color corReta, int diametro){
-        this(p1, p2, p3, corReta);
+    public TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color corTriangulo, int diametro){
+        this(p1, p2, p3, corTriangulo);
         setDiametro(diametro);
     }
 
@@ -64,9 +64,9 @@ public class TrianguloGr extends Triangulo {
      * @param nomeReta nome do reta.Reta
      * @param diametro diametro do reta.Reta
      */
-    public TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color corReta, String nomeReta, int diametro){
-        this(p1, p2,p3, corReta, diametro);
-        setNomeReta(nomeReta);
+    public TrianguloGr(Ponto p1, Ponto p2,Ponto p3, Color corTriangulo, String nomeTriangulo, int diametro){
+        this(p1, p2,p3, corTriangulo, diametro);
+        setNomeTriangulo(nomeTriangulo);
     }
     /**
      * reta.RetaGr Constructor
@@ -79,8 +79,8 @@ public class TrianguloGr extends Triangulo {
     TrianguloGr(Ponto p1, Ponto p2, Ponto p3, Color cor, String str){
         super(p1, p2, p3);
         setCorTriangulo(cor);     
-        setCorNomeReta(Color.black);     
-        setNomeReta(str);     
+        setCorNomeTriangulo(Color.black);     
+        setNomeTriangulo(str);     
     }
 
     /**
@@ -113,42 +113,42 @@ public class TrianguloGr extends Triangulo {
      * @return the corReta
      */
     public Color getCorTriangulo() {
-        return corReta;
+        return corTriangulo;
     }
 
     /**
      * @param corReta the corReta to set
      */
-    public void setCorTriangulo(Color corReta) {
-        this.corReta = corReta;
+    public void setCorTriangulo(Color corTriangulo) {
+        this.corTriangulo = corTriangulo;
     }
 
     /**
      * @return the nomeReta
      */
     public String getNomeTriangulo() {
-        return nomeReta;
+        return nomeTriangulo;
     }
 
     /**
      * @param nomeReta the nomeReta to set
      */
-    public void setNomeReta(String nomeReta) {
-        this.nomeReta = nomeReta;
+    public void setNomeTriangulo(String nomeTriangulo) {
+        this.nomeTriangulo = nomeTriangulo;
     }
 
     /**
      * @return the corNomeReta
      */
-    public Color getCorNomeReta() {
-        return corNomeReta;
+    public Color getCorNomeTriangulo() {
+        return corNomeTriangulo;
     }
 
     /**
      * @param corNomeReta the corNomeReta to set
      */
-    public void setCorNomeReta(Color corNomeReta) {
-        this.corNomeReta = corNomeReta;
+    public void setCorNomeTriangulo(Color corNomeTriangulo) {
+        this.corNomeTriangulo = corNomeTriangulo;
     }
 
     /**
@@ -202,11 +202,11 @@ public class TrianguloGr extends Triangulo {
         
         if(P1difP2 && P1difP3 && P2difP3){
             RetaGr r;
-            r = new RetaGr(getP1(),getP2(), corReta, diametro);
+            r = new RetaGr(getP1(),getP2(), corTriangulo, diametro);
             r.desenharReta(g);
-            r = new RetaGr(getP1(),getP3(), corReta, diametro);
+            r = new RetaGr(getP1(),getP3(), corTriangulo, diametro);
             r.desenharReta(g);
-            r = new RetaGr(getP3(),getP2(), corReta, diametro);
+            r = new RetaGr(getP3(),getP2(), corTriangulo, diametro);
             r.desenharReta(g);
         }
     }
