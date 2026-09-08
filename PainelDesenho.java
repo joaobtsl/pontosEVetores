@@ -32,11 +32,13 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     boolean primeiraVez = true;
     boolean segundaVez = false;
     boolean terceiraVez = false;
+    boolean arrastado;
     Ponto p1;
     Ponto p2;
     Ponto p3;
     int raio;
     int nPto = 0;
+    Figura ultimaFigura = null;
     Armazenador armazenador = new Armazenador();
     int espessura = 5;
     Color cor = Color.BLACK;
@@ -80,8 +82,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
      */
     @Override
     public void paintComponent(Graphics g) {
-        super.paintComponent(g);
-
+        super.paintComponent(g);        
         for (Figura figura : figurasVisiveis) {
             desenharFigura(g, figura);
         }
@@ -163,7 +164,6 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                 repaint();
             }
         }
-
         else if(tipo == TiposPrimitivos.CIRCULO){
             xMouse = e.getX();
             yMouse = e.getY();
@@ -260,6 +260,81 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     }
 
     public void mouseReleased(MouseEvent e) { 
+        if(arrastado){
+            arrastado = false;
+            if(tipo == TiposPrimitivos.RETA){
+                
+                if(!primeiraVez){
+                    p2 = new Ponto(xMouse, yMouse);
+                    if(ultimaFigura != null){
+                        primeiraVez = true;
+        
+                        Figura figura = ultimaFigura;
+                        figurasVisiveis.remove(ultimaFigura);
+                        ultimaFigura = null;
+        
+                        armazenador.add(figura);                
+                        figurasVisiveis.add(figura);                
+                        repaint();
+                    }
+                }
+            }
+            else if(tipo == TiposPrimitivos.CIRCULO){
+                xMouse = e.getX();
+                yMouse = e.getY();
+    
+                if(!primeiraVez){
+                    p2 = new Ponto(xMouse, yMouse);
+                    primeiraVez = true;
+    
+                    Figura figura = ultimaFigura;
+                    figurasVisiveis.remove(ultimaFigura);
+                    ultimaFigura = null;
+    
+                    armazenador.add(figura);
+                    figurasVisiveis.add(figura);
+                    repaint();
+                }
+            }
+    
+            else if(tipo == TiposPrimitivos.TRIANGULO){
+                xMouse = e.getX();
+                yMouse = e.getY();
+    
+                if(terceiraVez){
+                    p3 = new Ponto(xMouse, yMouse);
+                    terceiraVez = false;
+                    primeiraVez = true;
+                    nPto++;
+    
+                    Figura figura = ultimaFigura;
+                    figurasVisiveis.remove(ultimaFigura);
+                    ultimaFigura = null;
+    
+                    armazenador.add(figura);
+                    figurasVisiveis.add(figura);
+                    repaint();
+                }
+            }
+    
+            else if(tipo == TiposPrimitivos.RETANGULO){
+                xMouse = e.getX();
+                yMouse = e.getY();
+    
+                if(!primeiraVez){                
+                    p2 = new Ponto(xMouse, yMouse);
+                    primeiraVez = true;
+    
+                    Figura figura = ultimaFigura;
+                    figurasVisiveis.remove(ultimaFigura);
+                    ultimaFigura = null;
+    
+                    armazenador.add(figura);
+                    figurasVisiveis.add(figura);
+                    repaint();
+                }
+            }
+        }
     }           
 
     public void mouseClicked(MouseEvent e) {
@@ -273,6 +348,97 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     }
 
     public void mouseDragged(MouseEvent e) {
+        arrastado = true;
+        if(tipo == TiposPrimitivos.RETA){
+            xMouse = e.getX();
+            yMouse = e.getY();
+            if(!primeiraVez){                
+                p2 = new Ponto(xMouse, yMouse);                
+
+                Figura figura = new Figura(
+                        2,
+                        TiposPrimitivos.RETA,
+                        p1,
+                        p2,
+                        espessura,
+                        cor
+                );
+                
+                if(ultimaFigura != null) figurasVisiveis.remove((figurasVisiveis.size() - 1));
+                figurasVisiveis.add(figura);
+                ultimaFigura = figura;
+                repaint();
+            }
+        }
+        else if(tipo == TiposPrimitivos.CIRCULO){
+            xMouse = e.getX();
+            yMouse = e.getY();
+            if(!primeiraVez){                
+                p2 = new Ponto(xMouse, yMouse);                
+
+                Figura figura = new Figura(
+                        2,
+                        TiposPrimitivos.CIRCULO,
+                        p1,
+                        p2,
+                        espessura,
+                        cor
+                );
+
+                if(ultimaFigura != null) figurasVisiveis.remove((figurasVisiveis.size() - 1));
+                figurasVisiveis.add(figura);
+                ultimaFigura = figura;
+                repaint();
+            }
+        }
+
+        else if(tipo == TiposPrimitivos.TRIANGULO){
+            xMouse = e.getX();
+            yMouse = e.getY();
+            
+            if(terceiraVez){
+                p3 = new Ponto(xMouse, yMouse);               
+
+                Figura figura = new Figura(
+                        3,
+                        TiposPrimitivos.TRIANGULO,
+                        p1,
+                        p2,
+                        p3,
+                        espessura,
+                        cor
+                );
+
+                if(ultimaFigura != null) figurasVisiveis.remove((figurasVisiveis.size() - 1));
+                figurasVisiveis.add(figura);
+                ultimaFigura = figura;
+                repaint();
+            }
+        }
+
+        else if(tipo == TiposPrimitivos.RETANGULO){
+            xMouse = e.getX();
+            yMouse = e.getY();
+
+            if(!primeiraVez){
+                
+                p2 = new Ponto(xMouse, yMouse);                
+
+                Figura figura = new Figura(
+                        2,
+                        TiposPrimitivos.RETANGULO,
+                        p1,
+                        p2,
+                        espessura,
+                        cor
+                );
+
+                if(ultimaFigura != null) figurasVisiveis.remove((figurasVisiveis.size() - 1));
+                figurasVisiveis.add(figura);
+                ultimaFigura = figura;
+                repaint();
+            }
+        }
     }
 
     /**
