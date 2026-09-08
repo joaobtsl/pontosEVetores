@@ -30,7 +30,7 @@ public class PontoGr extends Ponto {
      * @param y int coordenada Y do ponto
      * @param cor int cor do ponto
      */
-    PontoGr(int x, int y, Color cor){
+    public PontoGr(int x, int y, Color cor){
         super((double)x, (double)y);
         setCorPto(cor);     
         setCorNomePto(Color.black);     

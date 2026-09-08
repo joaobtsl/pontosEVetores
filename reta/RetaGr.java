@@ -168,7 +168,7 @@ public class RetaGr extends Reta {
      * 
      * @param g contexto grafico
      */
-    public void desenharReta(Graphics g){
+    public void desenharReta(Graphics g){        
         double m = calcularM();
         double b = calcularB();
         
@@ -187,7 +187,7 @@ public class RetaGr extends Reta {
             
             PontoGr ponto;
             while(y1>=y2){                
-                ponto = new PontoGr((int)x1, (int)y1, Color.BLACK, diametro);
+                ponto = new PontoGr((int)x1, (int)y1, corReta, diametro);
                 ponto.desenharPonto(g);
                 y1--;
             }
@@ -199,7 +199,7 @@ public class RetaGr extends Reta {
             PontoGr ponto;
             while(x1>=x2){
                 y = m*x1 + b;
-                ponto = new PontoGr((int)x1, (int)y, Color.BLACK, diametro);
+                ponto = new PontoGr((int)x1, (int)y, corReta, diametro);
                 ponto.desenharPonto(g);            
                 x1--;
             }
@@ -211,7 +211,7 @@ public class RetaGr extends Reta {
             PontoGr ponto;
             while(y1>=y2){
                 x = (y1-b)/m;
-                ponto = new PontoGr((int)x, (int)y1, Color.BLACK, diametro);
+                ponto = new PontoGr((int)x, (int)y1, corReta, diametro);
                 ponto.desenharPonto(g);            
                 y1--;
             }
