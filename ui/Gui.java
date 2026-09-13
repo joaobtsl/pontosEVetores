@@ -1,3 +1,9 @@
+package ui;
+
+import model.Armazenador;
+import model.Figura;
+import model.TiposPrimitivos;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -11,7 +17,7 @@ import javax.swing.event.ChangeListener;
  * @author Julio
  * @version 20260803
  */
-class Gui extends JFrame {
+public class Gui extends JFrame {
     TiposPrimitivos tipo = TiposPrimitivos.NENHUM;
 
     // mensagens

@@ -1,3 +1,5 @@
+package model;
+
 /**
  * TiposPrimitivos - constantes com os tipos de primitivos
  * 
