@@ -1,5 +1,9 @@
 package save;
 
+/**
+ * Representa um retângulo no formato JSON.
+ * Esta classe é utilizada para serialização e deserialização de retângulos.
+ */
 public class RetanguloJson {
 
     PontoJson p1;

@@ -1,5 +1,8 @@
 package save;
 
+/**
+ * Representa uma cor no arquivo JSON persistido pelo aplicativo.
+ */
 public class CorJson {
 
     int r;

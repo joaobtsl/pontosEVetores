@@ -1,5 +1,9 @@
 package save;
 
+/**
+ * Representa um triângulo no formato JSON.
+ * Esta classe é utilizada para serialização e deserialização de triângulos.
+ */
 public class TrianguloJson {
 
     PontoJson p1;

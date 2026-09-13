@@ -1,5 +1,9 @@
 package save;
 
+/**
+ * Representa uma reta no formato JSON.
+ * Esta classe é utilizada para serialização e deserialização de retas.
+ */
 public class RetaJson {
 
     PontoJson p1;

@@ -2,7 +2,6 @@ package save;
 
 /**
  * Representa a raiz do arquivo JSON persistido pelo aplicativo.
- * A propriedade figura contém as coleções de primitivas separadas por tipo.
  */
 public class ArquivoJson {
 

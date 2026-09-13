@@ -1,5 +1,8 @@
 package save;
 
+/**
+ * Representa um círculo no arquivo JSON persistido pelo aplicativo.
+ */
 public class CirculoJson {
 
     PontoJson centro;

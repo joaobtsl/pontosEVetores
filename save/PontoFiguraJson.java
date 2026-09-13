@@ -1,5 +1,9 @@
 package save;
 
+/**
+ * Representa um ponto de uma figura geométrica no formato JSON.
+ * Esta classe é utilizada para serialização e deserialização de dados geométricos.
+ */
 public class PontoFiguraJson {
 
     double x;
