@@ -7,10 +7,20 @@ import ponto.Ponto;
 import save.SaveJson;
 
 import java.awt.Color;
+import java.io.IOException;
 
+/**
+ * Teste da persistência JSON utilizando figuras criadas diretamente no código.
+ */
 public class TestaJson {
 
-    public static void main(String[] args) {
+    /**
+     * Cria um desenho de teste e grava sua representação no arquivo desenho.json.
+     *
+     * @param args argumentos da linha de comando
+     * @throws IOException se ocorrer uma falha ao gravar o arquivo de teste
+     */
+    public static void main(String[] args) throws IOException {
 
         Armazenador armazenador = new Armazenador();
 
@@ -37,11 +47,11 @@ public class TestaJson {
                 )
         );
 
-        System.out.println(
-                SaveJson.desenhoParaJson(
-                        armazenador,
-                        700,
-                        600
-                )
+        SaveJson.salvarDesenho(
+                armazenador,
+                700,
+                600,
+                "desenho.json"
         );
+    }
 }

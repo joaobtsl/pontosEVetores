@@ -8,13 +8,30 @@ import model.TiposPrimitivos;
 import ponto.Ponto;
 
 import java.awt.Color;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
+/**
+ * Responsável pela conversão das figuras do aplicativo para o formato JSON
+ * utilizado na persistência do desenho e pela gravação desse conteúdo em arquivo.
+ */
 public class SaveJson {
 
     private static final Gson gson = new GsonBuilder()
             .setPrettyPrinting()
             .create();
 
+    /**
+     * Converte uma única figura para sua representação JSON correspondente,
+     * normalizando as coordenadas em relação às dimensões da área de desenho.
+     *
+     * @param figura figura que será convertida
+     * @param largura largura atual da área de desenho, em pixels
+     * @param altura altura atual da área de desenho, em pixels
+     * @return representação JSON da figura
+     * @throws IllegalArgumentException se o tipo da figura não for suportado
+     */
     public static String figuraParaJson(Figura figura,
                                         int largura,
                                         int altura) {
@@ -90,6 +107,15 @@ public class SaveJson {
         return gson.toJson(figuraJson);
     }
 
+    /**
+     * Converte todas as figuras armazenadas para a estrutura JSON completa do desenho.
+     * As figuras são separadas por tipo e recebem identificadores sequenciais próprios.
+     *
+     * @param armazenador estrutura que contém as figuras desenhadas
+     * @param largura largura atual da área de desenho, em pixels
+     * @param altura altura atual da área de desenho, em pixels
+     * @return representação JSON completa do desenho
+     */
     public static String desenhoParaJson(Armazenador armazenador,
                                          int largura,
                                          int altura) {
@@ -192,6 +218,40 @@ public class SaveJson {
         return gson.toJson(arquivo);
     }
 
+    /**
+     * Salva o desenho armazenado em um arquivo JSON codificado em UTF-8.
+     *
+     * @param armazenador estrutura que contém as figuras desenhadas
+     * @param largura largura atual da área de desenho, em pixels
+     * @param altura altura atual da área de desenho, em pixels
+     * @param nomeArquivo nome ou caminho do arquivo JSON de destino
+     * @throws IOException se ocorrer uma falha ao criar ou escrever o arquivo
+     */
+    public static void salvarDesenho(Armazenador armazenador,
+                                     int largura,
+                                     int altura,
+                                     String nomeArquivo) throws IOException {
+
+        String json = desenhoParaJson(
+                armazenador,
+                largura,
+                altura
+        );
+
+        try (FileWriter arquivo = new FileWriter(nomeArquivo, StandardCharsets.UTF_8)) {
+            arquivo.write(json);
+        }
+    }
+
+    /**
+     * Converte um ponto em pixels para coordenadas normalizadas entre as dimensões
+     * da área de desenho.
+     *
+     * @param ponto ponto original em coordenadas de tela
+     * @param largura largura da área de desenho, em pixels
+     * @param altura altura da área de desenho, em pixels
+     * @return ponto com coordenadas normalizadas
+     */
     private static PontoJson converterPonto(Ponto ponto,
                                             int largura,
                                             int altura) {
@@ -202,6 +262,12 @@ public class SaveJson {
         );
     }
 
+    /**
+     * Converte uma cor do AWT para a representação RGB utilizada no JSON.
+     *
+     * @param cor cor original da figura
+     * @return representação RGB da cor para persistência
+     */
     private static CorJson converterCor(Color cor) {
 
         return new CorJson(
