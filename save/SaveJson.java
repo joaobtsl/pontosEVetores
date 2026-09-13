@@ -11,6 +11,8 @@ import java.awt.Color;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 /**
  * Responsável pela conversão das figuras do aplicativo para o formato JSON
@@ -241,6 +243,40 @@ public class SaveJson {
         try (FileWriter arquivo = new FileWriter(nomeArquivo, StandardCharsets.UTF_8)) {
             arquivo.write(json);
         }
+    }
+
+    /**
+     * Salva o estado atual do desenho em um novo arquivo sem sobrescrever
+     * versões anteriores. Os arquivos são numerados sequencialmente como
+     * desenho_001.json, desenho_002.json e assim por diante.
+     *
+     * @param armazenador estrutura que contém as figuras desenhadas
+     * @param largura largura atual da área de desenho, em pixels
+     * @param altura altura atual da área de desenho, em pixels
+     * @return caminho do novo arquivo criado
+     * @throws IOException se ocorrer uma falha ao criar ou escrever o arquivo
+     */
+    public static Path salvarNovaVersao(Armazenador armazenador,
+                                        int largura,
+                                        int altura) throws IOException {
+
+        int versao = 1;
+        Path caminho;
+
+        do {
+            caminho = Path.of(String.format("desenho_%03d.json", versao));
+            versao++;
+        }
+        while (Files.exists(caminho));
+
+        salvarDesenho(
+                armazenador,
+                largura,
+                altura,
+                caminho.toString()
+        );
+
+        return caminho;
     }
 
     /**
