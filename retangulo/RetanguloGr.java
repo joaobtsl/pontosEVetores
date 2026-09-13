@@ -171,10 +171,7 @@ public class RetanguloGr extends Retangulo {
      * @param g contexto grafico
      */
     public void desenharRetangulo(Graphics g) {
-        
-        double m = calcularM();
-        double b = calcularB();
-        
+
         double x1,x2; // x1 vai ser o maior
         double y1,y2; // y1 vai ser o maior
         
