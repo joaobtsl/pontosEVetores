@@ -1,3 +1,9 @@
+package testes;
+
+import model.Armazenador;
+import model.Figura;
+import model.TiposPrimitivos;
+
 import java.awt.Color;
 import ponto.Ponto;
 

@@ -1,9 +1,20 @@
+package ui;
+
+import model.Armazenador;
+import model.Figura;
+import model.TiposPrimitivos;
+import save.LoadJson;
+import save.SaveJson;
+
 import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
-import java.util.ArrayList;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import java.awt.*;
+import java.awt.event.*;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
 
 /**
  * TiposPrimitivos - constantes com os tipos de primitivos
@@ -11,18 +22,20 @@ import javax.swing.event.ChangeListener;
  * @author Julio
  * @version 20260803
  */
-class Gui extends JFrame {
+public class Gui extends JFrame {
     TiposPrimitivos tipo = TiposPrimitivos.NENHUM;
 
     // mensagens
     private JLabel msg = new JLabel("Msg: ");
     private JButton jbPonto = new JButton("Ponto");
-    private JButton jbReta = new JButton("Reta");        
+    private JButton jbReta = new JButton("Reta");
     private JButton jbCirculo = new JButton("Círculo");
     private JButton jbTriangulo = new JButton("Triângulo");
     private JButton jbRetangulo = new JButton("Retângulo");
     private JButton jbLimpaTela = new JButton("Limpar Tela");
     private JButton jbEscolherCor = new JButton("Escolher Cor");
+    private JButton jbSalvar = new JButton("Salvar");
+    private JButton jbImportar = new JButton("Importar");
     private JLabel jlRedesenhar = new JLabel("Redesenhar:  ");
     private JLabel jlEspessura = new JLabel("Espessura");
     private JSlider jsEspessura = new JSlider(2, 10, 5);
@@ -31,10 +44,10 @@ class Gui extends JFrame {
 
     // barra de menu
     private JToolBar barraComandos = new JToolBar();
-    
+
     // ED - guarda todas as figuras desenhadas
     private Armazenador armazenador = new Armazenador();
-    
+
     // Painel de desenho
     private PainelDesenho areaDesenho = new PainelDesenho(msg, tipo, armazenador);
 
@@ -61,6 +74,8 @@ class Gui extends JFrame {
         barraComandos.add(jbRetangulo);
         barraComandos.add(jbLimpaTela);
         barraComandos.add(jbEscolherCor);
+        barraComandos.add(jbSalvar);
+        barraComandos.add(jbImportar);
 
         barraComandos.add((Box.createHorizontalGlue()));
 
@@ -76,7 +91,7 @@ class Gui extends JFrame {
         jcbRedesenhar.setMaximumSize(new Dimension(220, 20));
 
         add(barraComandos, BorderLayout.NORTH);
-        add(areaDesenho, BorderLayout.CENTER);                
+        add(areaDesenho, BorderLayout.CENTER);
         add(msg, BorderLayout.SOUTH);
 
         Eventos eventos = new Eventos();
@@ -88,6 +103,8 @@ class Gui extends JFrame {
         jbLimpaTela.addActionListener(eventos);
         jcbRedesenhar.addActionListener(eventos);
         jbEscolherCor.addActionListener(eventos);
+        jbSalvar.addActionListener(eventos);
+        jbImportar.addActionListener(eventos);
 
         jsEspessura.addChangeListener(new ChangeListener() {
             @Override
@@ -98,31 +115,110 @@ class Gui extends JFrame {
     }
 
     /**
-     * Eventos - implementa os eventos da interface ActionListener
-     * 
+     * Salva o estado atual do desenho em uma nova versão JSON sem sobrescrever
+     * arquivos anteriores. O nome gerado é informado na barra de mensagens.
      */
-    private class Eventos implements ActionListener{        
+    private void salvarDesenho() {
+        try {
+            Path caminho = SaveJson.salvarNovaVersao(
+                    armazenador,
+                    areaDesenho.getWidth(),
+                    areaDesenho.getHeight()
+            );
+
+            msg.setText("Msg: desenho salvo em " + caminho.getFileName());
+        }
+        catch (IOException e) {
+            msg.setText("Msg: erro ao salvar desenho");
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Não foi possível salvar o desenho.",
+                    "Erro ao salvar",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    /**
+     * Abre um seletor de arquivos JSON, carrega o desenho escolhido e substitui
+     * o conteúdo atual do armazenador pelas figuras importadas. Após a importação,
+     * todas as figuras carregadas são redesenhadas na área de desenho.
+     */
+    private void importarDesenho() {
+        JFileChooser seletor = new JFileChooser();
+        seletor.setDialogTitle("Importar desenho JSON");
+        seletor.setFileFilter(new FileNameExtensionFilter("Arquivos JSON (*.json)", "json"));
+
+        int resultado = seletor.showOpenDialog(this);
+
+        if (resultado != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        try {
+            Armazenador importado = LoadJson.carregarDesenho(
+                    seletor.getSelectedFile().toPath(),
+                    areaDesenho.getWidth(),
+                    areaDesenho.getHeight()
+            );
+
+            armazenador.limparED();
+
+            for (Figura figura : importado.getPorTipo(TiposPrimitivos.TODOS)) {
+                armazenador.add(figura);
+            }
+
+            areaDesenho.redesenhar(
+                    armazenador.getPorTipo(TiposPrimitivos.TODOS)
+            );
+
+            msg.setText("Msg: desenho importado de " + seletor.getSelectedFile().getName());
+        }
+        catch (IOException | IllegalArgumentException e) {
+            msg.setText("Msg: erro ao importar desenho");
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Não foi possível importar o arquivo selecionado.",
+                    "Erro ao importar",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    /**
+     * Eventos - implementa os eventos da interface ActionListener
+     *
+     */
+    private class Eventos implements ActionListener{
 
         /**
          * actionPerformed - executa evento do ActionListener
          *
          * @param event A parameter
          */
-        public void actionPerformed(ActionEvent event) {            
+        public void actionPerformed(ActionEvent event) {
 
             areaDesenho.setEspessura(jsEspessura.getValue());
 
+            if (event.getSource() == jbSalvar){
+                salvarDesenho();
+                return;
+            }
+            if (event.getSource() == jbImportar){
+                importarDesenho();
+                return;
+            }
             if (event.getSource() == jbPonto){
                 tipo = TiposPrimitivos.PONTO;
-            }     
+            }
             if (event.getSource() == jbReta){
                 tipo = TiposPrimitivos.RETA;
-            }  
+            }
             if (event.getSource() == jbCirculo){
-                tipo = TiposPrimitivos.CIRCULO;                
+                tipo = TiposPrimitivos.CIRCULO;
             }
             if (event.getSource() == jbTriangulo){
-                tipo = TiposPrimitivos.TRIANGULO;                
+                tipo = TiposPrimitivos.TRIANGULO;
             }
             if (event.getSource() == jbRetangulo){
                 tipo = TiposPrimitivos.RETANGULO;
@@ -157,7 +253,7 @@ class Gui extends JFrame {
             if (tipo == TiposPrimitivos.RETANGULO) {
                 // Enviando a Forma a ser desenhada e a cor da linha
                 areaDesenho.setTipo( tipo );
-            }            
+            }
         }
-    } 
+    }
 }

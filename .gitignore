@@ -65,3 +65,5 @@ cmake-build-*/
 ehthumbs.db
 Thumbs.db
 [Dd]esktop.ini
+
+*.json

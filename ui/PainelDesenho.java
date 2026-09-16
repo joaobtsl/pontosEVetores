@@ -1,3 +1,9 @@
+package ui;
+
+import model.Armazenador;
+import model.Figura;
+import model.TiposPrimitivos;
+
 import circulo.FiguraCirculos;
 import ponto.FiguraPontos;
 import ponto.Ponto;
