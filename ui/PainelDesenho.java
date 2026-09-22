@@ -96,11 +96,11 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
 
         if (!primeiraVez) {
             if(tipo == TiposPrimitivos.PONTO){
-                FiguraPontos.desenharPonto(g, xMouse, yMouse, "p"+nPto, espessura, cor);
+                FiguraPontos.desenharPonto(g, xMouse, yMouse, "", espessura, cor);
             }
             else if(tipo == TiposPrimitivos.RETA){
                 p2 = new Ponto(xMouse, yMouse);
-                FiguraRetas.desenharReta(g, p1, p2, "p"+nPto, espessura, cor);
+                FiguraRetas.desenharReta(g, p1, p2, "", espessura, cor);
             }
             else if(tipo == TiposPrimitivos.CIRCULO){
                 p2 = new Ponto(xMouse, yMouse);
@@ -108,11 +108,11 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             }
             else if(tipo == TiposPrimitivos.TRIANGULO && terceiraVez){
                 p3 = new Ponto(xMouse, yMouse);
-                FiguraTriangulos.desenharTriangulo(g, p1, p2, p3, "p"+nPto, espessura, cor);
+                FiguraTriangulos.desenharTriangulo(g, p1, p2, p3, "", espessura, cor);
             }
             else if(tipo == TiposPrimitivos.RETANGULO){
                 p2 = new Ponto(xMouse, yMouse);
-                FiguraRetangulos.desenharRetangulo(g, p1, p2, "p"+nPto, espessura, cor);
+                FiguraRetangulos.desenharRetangulo(g, p1, p2, "", espessura, cor);
             }
         }
     }

@@ -18,7 +18,7 @@ public class FiguraPontos {
      * @param diametro int diametro do ponto
      */
     public static void desenharPonto(Graphics g, int x, int y, String nome, int diametro, Color cor){
-            PontoGr p = new PontoGr(x, y, cor, nome, diametro);
+            PontoGr p = new PontoGr(x, y, cor, "", diametro);
             p.desenharPonto(g);
     }
 
