@@ -2,10 +2,10 @@ package TransformaçãoGeometrica;
 
 
 /**
- * Escreva uma descrição da classe Matrizes aqui.
+ * Escreva uma descrição da classe TransfGeomBasica aqui.
  * 
- * @author (seu nome) 
- * @version (um número da versão ou uma data)
+ * @author Guilherme Pequeneza, Pedro Cione, Joao Batistella 
+ * @version 29/09/2026
  */
 public class Matrizes {
     public static double[] multiplicarMatrizVetor(double[][] matriz, double[] vetor) {

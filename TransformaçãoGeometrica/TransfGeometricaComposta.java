@@ -2,10 +2,10 @@ package TransformaçãoGeometrica;
 
 import ponto.Ponto;
 /**
- * Escreva uma descrição da classe TransfGeomBasica aqui.
+ * Escreva uma descrição da classe Matrizes aqui.
  * 
- * @author (seu nome) 
- * @version (um número da versão ou uma data)
+ * @author Guilherme Pequeneza, Pedro Cione, Joao Batistella 
+ * @version 29/09/2026
  */
 public class TransfGeometricaComposta {
     public static double [] espelhamentoRetaQquer(double x, double y, Ponto p1, Ponto p2){
