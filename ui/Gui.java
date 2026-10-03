@@ -77,7 +77,7 @@ public class Gui extends JFrame {
         barraComandos.add(jbEspelhar);
         barraComandos.add(jbSalvar);
         barraComandos.add(jbImportar);
-        
+
         barraComandos.add((Box.createHorizontalGlue()));
 
         barraComandos.add(jlEspessura);
@@ -107,7 +107,7 @@ public class Gui extends JFrame {
         jbSalvar.addActionListener(eventos);
         jbImportar.addActionListener(eventos);
         jbEspelhar.addActionListener(eventos);
-        
+
         jsEspessura.addChangeListener(new ChangeListener() {
             @Override
             public void stateChanged(ChangeEvent e) {
@@ -237,7 +237,12 @@ public class Gui extends JFrame {
                 areaDesenho.setCor(JColorChooser.showDialog(areaDesenho, "Select a Color", Color.WHITE));
             }
             if(event.getSource() == jbEspelhar){
-                //implementar @GuilhermePequeneza
+                if(jbEspelhar.isSelected()){
+                    areaDesenho.iniciarEspelhamento();
+                }
+                else{
+                    areaDesenho.cancelarEspelhamento();
+                }
             }
             if (tipo == TiposPrimitivos.PONTO) {
                 // Enviando a Forma a ser desenhada e a cor da linha

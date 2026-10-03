@@ -3,6 +3,7 @@ package ui;
 import model.Armazenador;
 import model.Figura;
 import model.TiposPrimitivos;
+import TransformaçãoGeometrica.TransfGeometricaComposta;
 
 import circulo.FiguraCirculos;
 import ponto.FiguraPontos;
@@ -22,13 +23,13 @@ import java.util.ArrayList;
 
 /**
  * Painel para desenhar primitivos graficos
- * 
- * @author Julio 
+ *
+ * @author Julio
  * @version 20260803
  */
 public class PainelDesenho extends JPanel implements MouseListener, MouseMotionListener {
     /**
-     * 
+     *
      */
     private static final long serialVersionUID = 1L;
     JLabel msg;
@@ -50,6 +51,15 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     Color cor = Color.BLACK;
     ArrayList<Figura> figurasVisiveis = new ArrayList<>();
 
+    // Modo espelhamento: estados e pontos do eixo (reta invisivel)
+    private static final int ESPELHO_INATIVO = 0;
+    private static final int ESPELHO_AGUARDA_P1 = 1;
+    private static final int ESPELHO_AGUARDA_P2 = 2;
+    private static final int ESPELHO_ATIVO = 3;
+    private int estadoEspelho = ESPELHO_INATIVO;
+    private Ponto eixoP1;
+    private Ponto eixoP2;
+
     /**
      * Construtor para objetos da classe PainelDesenho
      */
@@ -58,7 +68,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
         this.msg = msg;
         this.armazenador = armazenador;
         //       this.setBackground(Color.black);
-        this.addMouseListener(this); 
+        this.addMouseListener(this);
         this.addMouseMotionListener(this);
 
     }
@@ -87,9 +97,9 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
      * @param g A parameter
      */
     @Override
-    public void paintComponent(Graphics g) {       
-        
-        super.paintComponent(g);        
+    public void paintComponent(Graphics g) {
+
+        super.paintComponent(g);
         for (Figura figura : figurasVisiveis) {
             desenharFigura(g, figura);
         }
@@ -124,6 +134,10 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
      * @param e MouseEvent - click do mouse
      */
     public void mousePressed(MouseEvent e) {
+        if(estadoEspelho == ESPELHO_AGUARDA_P1 || estadoEspelho == ESPELHO_AGUARDA_P2){
+            tratarCliqueEixo(e.getX(), e.getY());
+            return;
+        }
         if(tipo == TiposPrimitivos.PONTO){
             primeiraVez = false;
             xMouse = e.getX();
@@ -139,8 +153,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                     cor
             );
 
-            armazenador.add(figura);
-            figurasVisiveis.add(figura);
+            registrarFigura(figura);
             repaint();
         }
 
@@ -166,8 +179,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                         cor
                 );
 
-                armazenador.add(figura);
-                figurasVisiveis.add(figura);
+                registrarFigura(figura);
                 repaint();
             }
         }
@@ -193,8 +205,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                         cor
                 );
 
-                armazenador.add(figura);
-                figurasVisiveis.add(figura);
+                registrarFigura(figura);
                 repaint();
             }
         }
@@ -231,8 +242,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                         cor
                 );
 
-                armazenador.add(figura);
-                figurasVisiveis.add(figura);
+                registrarFigura(figura);
                 repaint();
             }
         }
@@ -259,29 +269,27 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                         cor
                 );
 
-                armazenador.add(figura);
-                figurasVisiveis.add(figura);
+                registrarFigura(figura);
                 repaint();
             }
         }
     }
 
-    public void mouseReleased(MouseEvent e) { 
+    public void mouseReleased(MouseEvent e) {
         if(arrastado){
             arrastado = false;
             if(tipo == TiposPrimitivos.RETA){
-                
+
                 if(!primeiraVez){
                     p2 = new Ponto(xMouse, yMouse);
                     if(ultimaFigura != null){
                         primeiraVez = true;
-        
+
                         Figura figura = ultimaFigura;
                         figurasVisiveis.remove(ultimaFigura);
                         ultimaFigura = null;
-        
-                        armazenador.add(figura);                
-                        figurasVisiveis.add(figura);                
+
+                        registrarFigura(figura);
                         repaint();
                     }
                 }
@@ -289,60 +297,57 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             else if(tipo == TiposPrimitivos.CIRCULO){
                 xMouse = e.getX();
                 yMouse = e.getY();
-    
+
                 if(!primeiraVez){
                     p2 = new Ponto(xMouse, yMouse);
                     primeiraVez = true;
-    
+
                     Figura figura = ultimaFigura;
                     figurasVisiveis.remove(ultimaFigura);
                     ultimaFigura = null;
-    
-                    armazenador.add(figura);
-                    figurasVisiveis.add(figura);
+
+                    registrarFigura(figura);
                     repaint();
                 }
             }
-    
+
             else if(tipo == TiposPrimitivos.TRIANGULO){
                 xMouse = e.getX();
                 yMouse = e.getY();
-    
+
                 if(terceiraVez){
                     p3 = new Ponto(xMouse, yMouse);
                     terceiraVez = false;
                     primeiraVez = true;
                     nPto++;
-    
+
                     Figura figura = ultimaFigura;
                     figurasVisiveis.remove(ultimaFigura);
                     ultimaFigura = null;
-    
-                    armazenador.add(figura);
-                    figurasVisiveis.add(figura);
+
+                    registrarFigura(figura);
                     repaint();
                 }
             }
-    
+
             else if(tipo == TiposPrimitivos.RETANGULO){
                 xMouse = e.getX();
                 yMouse = e.getY();
-    
-                if(!primeiraVez){                
+
+                if(!primeiraVez){
                     p2 = new Ponto(xMouse, yMouse);
                     primeiraVez = true;
-    
+
                     Figura figura = ultimaFigura;
                     figurasVisiveis.remove(ultimaFigura);
                     ultimaFigura = null;
-    
-                    armazenador.add(figura);
-                    figurasVisiveis.add(figura);
+
+                    registrarFigura(figura);
                     repaint();
                 }
             }
         }
-    }           
+    }
 
     public void mouseClicked(MouseEvent e) {
         this.msg.setText("CLICOU: " + e.getButton());
@@ -355,12 +360,15 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
     }
 
     public void mouseDragged(MouseEvent e) {
+        if(estadoEspelho == ESPELHO_AGUARDA_P1 || estadoEspelho == ESPELHO_AGUARDA_P2){
+            return;
+        }
         arrastado = true;
         if(tipo == TiposPrimitivos.RETA){
             xMouse = e.getX();
             yMouse = e.getY();
-            if(!primeiraVez){                
-                p2 = new Ponto(xMouse, yMouse);                
+            if(!primeiraVez){
+                p2 = new Ponto(xMouse, yMouse);
 
                 Figura figura = new Figura(
                         2,
@@ -370,7 +378,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
                         espessura,
                         cor
                 );
-                
+
                 if(ultimaFigura != null) figurasVisiveis.remove((figurasVisiveis.size() - 1));
                 figurasVisiveis.add(figura);
                 ultimaFigura = figura;
@@ -380,8 +388,8 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
         else if(tipo == TiposPrimitivos.CIRCULO){
             xMouse = e.getX();
             yMouse = e.getY();
-            if(!primeiraVez){                
-                p2 = new Ponto(xMouse, yMouse);                
+            if(!primeiraVez){
+                p2 = new Ponto(xMouse, yMouse);
 
                 Figura figura = new Figura(
                         2,
@@ -402,9 +410,9 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
         else if(tipo == TiposPrimitivos.TRIANGULO){
             xMouse = e.getX();
             yMouse = e.getY();
-            
+
             if(terceiraVez){
-                p3 = new Ponto(xMouse, yMouse);               
+                p3 = new Ponto(xMouse, yMouse);
 
                 Figura figura = new Figura(
                         3,
@@ -428,8 +436,8 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             yMouse = e.getY();
 
             if(!primeiraVez){
-                
-                p2 = new Ponto(xMouse, yMouse);                
+
+                p2 = new Ponto(xMouse, yMouse);
 
                 Figura figura = new Figura(
                         2,
@@ -454,7 +462,17 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
      * @param e A parameter
      */
     public void mouseMoved(MouseEvent e) {
-        this.msg.setText("("+e.getX() + ", " + e.getY() + ")");
+        String info = "(" + e.getX() + ", " + e.getY() + ")";
+        if(estadoEspelho == ESPELHO_AGUARDA_P1){
+            info += " - Espelhamento: clique no ponto P1 do eixo";
+        }
+        else if(estadoEspelho == ESPELHO_AGUARDA_P2){
+            info += " - Espelhamento: clique no ponto P2 do eixo";
+        }
+        else if(estadoEspelho == ESPELHO_ATIVO){
+            info += " - Espelhamento ativo";
+        }
+        this.msg.setText(info);
         //System.out.println("("+e.getX() + ", " + e.getY() + ")");
     }
 
@@ -519,7 +537,7 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
             );
         }
     }
-    
+
     /**
      * Limpa a tela sem esvaziar a ED.
      */
@@ -536,5 +554,118 @@ public class PainelDesenho extends JPanel implements MouseListener, MouseMotionL
         figurasVisiveis.clear();
         figurasVisiveis.addAll(figuras);
         repaint();
+    }
+
+    /**
+     * Liga o modo espelhamento: os proximos dois cliques definem P1 e P2
+     * da reta (invisivel) usada como eixo de espelhamento.
+     */
+    public void iniciarEspelhamento(){
+        estadoEspelho = ESPELHO_AGUARDA_P1;
+        eixoP1 = null;
+        eixoP2 = null;
+        msg.setText("Espelhamento: clique no ponto P1 do eixo");
+    }
+
+    /**
+     * Desliga o modo espelhamento e descarta o eixo.
+     */
+    public void cancelarEspelhamento(){
+        estadoEspelho = ESPELHO_INATIVO;
+        eixoP1 = null;
+        eixoP2 = null;
+        msg.setText("Espelhamento desativado");
+    }
+
+    /**
+     * Trata os dois cliques que definem o eixo de espelhamento.
+     */
+    private void tratarCliqueEixo(int x, int y){
+        Ponto clique = new Ponto(x, y);
+
+        if(estadoEspelho == ESPELHO_AGUARDA_P1){
+            eixoP1 = clique;
+            estadoEspelho = ESPELHO_AGUARDA_P2;
+            msg.setText("Espelhamento: clique no ponto P2 do eixo");
+        }
+        else if(estadoEspelho == ESPELHO_AGUARDA_P2){
+            if(eixoP1.calcularDistancia(clique) < 1){
+                msg.setText("Espelhamento: P2 deve ser diferente de P1");
+                return;
+            }
+            eixoP2 = clique;
+            estadoEspelho = ESPELHO_ATIVO;
+            msg.setText("Espelhamento ativo");
+        }
+    }
+
+    /**
+     * Guarda a figura na ED e na tela. Com o espelhamento ativo, guarda
+     * tambem o(s) primitivo(s) espelhado(s).
+     */
+    private void registrarFigura(Figura figura){
+        armazenador.add(figura);
+        figurasVisiveis.add(figura);
+
+        if(estadoEspelho == ESPELHO_ATIVO){
+            for(Figura espelhada : espelharFigura(figura)){
+                armazenador.add(espelhada);
+                figurasVisiveis.add(espelhada);
+            }
+        }
+    }
+
+    /**
+     * Espelha um ponto em relacao ao eixo (eixoP1, eixoP2).
+     */
+    private Ponto espelharPonto(Ponto p){
+        double[] r = TransfGeometricaComposta.espelhamentoRetaQquer(p.getX(), p.getY(), eixoP1, eixoP2);
+        // arredonda para o pixel mais proximo (o desenho converte para int cortando a parte decimal)
+        return new Ponto(Math.round(r[0]), Math.round(r[1]));
+    }
+
+    /**
+     * Cria o espelhado de uma figura. O retangulo vira quatro retas, pois
+     * apos o espelhamento ele pode ficar inclinado.
+     */
+    private ArrayList<Figura> espelharFigura(Figura f){
+        ArrayList<Figura> resultado = new ArrayList<>();
+        int esp = f.getEspessura();
+        Color corFig = f.getCor();
+
+        switch(f.getTipo()){
+            case PONTO:
+                resultado.add(new Figura(1, TiposPrimitivos.PONTO,
+                        espelharPonto(f.getP1()), esp, corFig));
+                break;
+            case RETA:
+            case CIRCULO:
+                resultado.add(new Figura(2, f.getTipo(),
+                        espelharPonto(f.getP1()), espelharPonto(f.getP2()), esp, corFig));
+                break;
+            case TRIANGULO:
+                resultado.add(new Figura(3, TiposPrimitivos.TRIANGULO,
+                        espelharPonto(f.getP1()), espelharPonto(f.getP2()),
+                        espelharPonto(f.getP3()), esp, corFig));
+                break;
+            case RETANGULO:
+                double x1 = f.getP1().getX(), y1 = f.getP1().getY();
+                double x2 = f.getP2().getX(), y2 = f.getP2().getY();
+                if(x1 == x2 && y1 == y2) break;
+
+                Ponto a = espelharPonto(f.getP1());
+                Ponto b = espelharPonto(new Ponto(x2, y1));
+                Ponto c = espelharPonto(f.getP2());
+                Ponto d = espelharPonto(new Ponto(x1, y2));
+
+                resultado.add(new Figura(2, TiposPrimitivos.RETA, a, b, esp, corFig));
+                resultado.add(new Figura(2, TiposPrimitivos.RETA, b, c, esp, corFig));
+                resultado.add(new Figura(2, TiposPrimitivos.RETA, c, d, esp, corFig));
+                resultado.add(new Figura(2, TiposPrimitivos.RETA, d, a, esp, corFig));
+                break;
+            default:
+                break;
+        }
+        return resultado;
     }
 }
