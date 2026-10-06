@@ -40,7 +40,7 @@ public class Gui extends JFrame {
     private JLabel jlEspessura = new JLabel("Espessura");
     private JSlider jsEspessura = new JSlider(2, 10, 5);
     private JComboBox<TiposPrimitivos> jcbRedesenhar = new JComboBox<>(TiposPrimitivos.values());
-
+    private JToggleButton jbEspelhar = new JToggleButton("Espelhamento", false);
 
     // barra de menu
     private JToolBar barraComandos = new JToolBar();
@@ -74,6 +74,7 @@ public class Gui extends JFrame {
         barraComandos.add(jbRetangulo);
         barraComandos.add(jbLimpaTela);
         barraComandos.add(jbEscolherCor);
+        barraComandos.add(jbEspelhar);
         barraComandos.add(jbSalvar);
         barraComandos.add(jbImportar);
 
@@ -105,6 +106,7 @@ public class Gui extends JFrame {
         jbEscolherCor.addActionListener(eventos);
         jbSalvar.addActionListener(eventos);
         jbImportar.addActionListener(eventos);
+        jbEspelhar.addActionListener(eventos);
 
         jsEspessura.addChangeListener(new ChangeListener() {
             @Override
@@ -233,6 +235,14 @@ public class Gui extends JFrame {
             }
             if (event.getSource() == jbEscolherCor){
                 areaDesenho.setCor(JColorChooser.showDialog(areaDesenho, "Select a Color", Color.WHITE));
+            }
+            if(event.getSource() == jbEspelhar){
+                if(jbEspelhar.isSelected()){
+                    areaDesenho.iniciarEspelhamento();
+                }
+                else{
+                    areaDesenho.cancelarEspelhamento();
+                }
             }
             if (tipo == TiposPrimitivos.PONTO) {
                 // Enviando a Forma a ser desenhada e a cor da linha
